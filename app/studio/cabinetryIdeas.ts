@@ -5,7 +5,10 @@ export const cabinetryIdeas = [
     name: 'Kitchen & pantry',
     prompt:
       'Think through one meal. Where do you prep, reach for cookware, and put things away?',
-    related: ['drawers', 'appliance-storage', 'white-oak'],
+    related: ['island', 'pantry', 'coffee', 'appliance-storage'],
+    photo: '/studio/discovery/kitchen.webp',
+    alt: 'Warm oak kitchen with a long counter and glass-front wall cabinets',
+    focus: '50% 55%',
   },
   {
     id: 'vanity',
@@ -13,7 +16,10 @@ export const cabinetryIdeas = [
     name: 'Bathroom vanity',
     prompt:
       'Who shares the vanity? Plan drawer space around the sink, plumbing, and morning routines.',
-    related: ['drawers', 'inset', 'reeded'],
+    related: ['floating', 'furniture-vanity', 'inset', 'reeded'],
+    photo: '/studio/discovery/vanity.webp',
+    alt: 'A vessel sink on a wood vanity beside a tiled bathtub',
+    focus: '40% 66%',
   },
   {
     id: 'built-ins',
@@ -22,6 +28,9 @@ export const cabinetryIdeas = [
     prompt:
       'Which books, screens, or speakers need a home? Consider what stays visible and what needs access behind a door.',
     related: ['open-shelves', 'framing', 'hardware'],
+    photo: '/studio/discovery/built-ins.webp',
+    alt: 'Built-in bookshelves on either side of a living room fireplace',
+    focus: '65% 48%',
   },
   {
     id: 'open-shelves',
@@ -30,6 +39,9 @@ export const cabinetryIdeas = [
     prompt:
       'Measure the tallest object you want to display. Shelf spacing and depth can follow what you actually own.',
     related: ['built-ins', 'white-oak'],
+    photo: '/studio/discovery/open-shelves.webp',
+    alt: 'Open shelves beside a bank of wooden kitchen cabinets',
+    focus: '65% 35%',
   },
   {
     id: 'drawers',
@@ -37,7 +49,10 @@ export const cabinetryIdeas = [
     name: 'Drawer storage',
     prompt:
       'Which things get lost at the back of a shelf? A drawer brings them into view, and its depth can follow the contents.',
-    related: ['vanity', 'hardware'],
+    related: ['inset', 'hardware', 'white-oak'],
+    photo: '/studio/discovery/drawers.webp',
+    alt: 'Three open kitchen drawers with fitted utensil organizers',
+    focus: '48% 50%',
   },
   {
     id: 'appliance-storage',
@@ -46,14 +61,20 @@ export const cabinetryIdeas = [
     prompt:
       'Which appliances stay out during the week? Their height and how you use them guide openings and door placement.',
     related: ['kitchen', 'hardware'],
+    photo: '/studio/discovery/appliance-storage.webp',
+    alt: 'Integrated ovens fitted into a wall of tall kitchen cabinets',
+    focus: '50% 50%',
   },
   {
     id: 'white-oak',
     group: 'Materials & finishes',
-    name: 'White oak',
+    name: 'Oak grain',
     prompt:
       'Do you like long, straight grain or a more varied figure? Compare samples in the light of your room.',
     related: ['painted', 'open-shelves'],
+    photo: '/studio/materials/oak-veneer-05/oak_veneer_05_diff_1k.jpg',
+    alt: 'Scanned oak veneer showing the grain pattern',
+    focus: '50% 50%',
   },
   {
     id: 'painted',
@@ -62,6 +83,9 @@ export const cabinetryIdeas = [
     prompt:
       'Consider the color beside your floor and walls, in daylight and under the lights you use at night.',
     related: ['framing', 'inset'],
+    photo: '/studio/discovery/painted.webp',
+    alt: 'Green painted cabinets surrounding a kitchen sink',
+    focus: '50% 52%',
   },
   {
     id: 'reeded',
@@ -70,6 +94,9 @@ export const cabinetryIdeas = [
     prompt:
       'Narrow repeated grooves catch the light. Consider a single bank of drawers or a larger run.',
     related: ['vanity', 'white-oak'],
+    photo: '/studio/discovery/reeded.webp',
+    alt: 'Detail study of closely spaced vertical ribs in wood cladding',
+    focus: '50% 55%',
   },
   {
     id: 'inset',
@@ -78,6 +105,9 @@ export const cabinetryIdeas = [
     prompt:
       'The door sits within its frame. The width of the frame and the fine line around each front shape the elevation.',
     related: ['framing', 'hardware'],
+    photo: '/studio/discovery/inset.webp',
+    alt: 'A wood cupboard with two paneled doors set into the surrounding frame',
+    focus: '50% 50%',
   },
   {
     id: 'framing',
@@ -86,6 +116,9 @@ export const cabinetryIdeas = [
     prompt:
       'Look at nearby baseboards, door casings, and crown. Which lines should continue across the built-in?',
     related: ['built-ins', 'inset'],
+    photo: '/studio/discovery/framing.webp',
+    alt: 'Projecting cornice above an antique glazed cabinet',
+    focus: '50% 18%',
   },
   {
     id: 'hardware',
@@ -94,5 +127,63 @@ export const cabinetryIdeas = [
     prompt:
       'Try the grip you prefer and consider the swing of each door beside the wall or the next cabinet.',
     related: ['inset', 'drawers'],
+    photo: '/studio/discovery/hardware.webp',
+    alt: 'Dark metal cup pulls against the patina of wooden drawer fronts',
+    focus: '60% 50%',
+  },
+  {
+    id: 'island',
+    group: 'Applications',
+    name: 'Kitchen islands',
+    prompt:
+      'Leave room for the cook to open a drawer while someone is seated at the island. Where would people gather in your kitchen?',
+    related: ['inset', 'drawers', 'hardware'],
+    photo: '/studio/discovery/island.webp',
+    alt: 'A freestanding kitchen island with four stools beneath pendant lights',
+    focus: '50% 63%',
+  },
+  {
+    id: 'pantry',
+    group: 'Applications',
+    name: 'Pantries',
+    prompt:
+      'Keep everyday ingredients within reach. Shelf depth determines whether you can see a jar in the second row.',
+    related: ['open-shelves', 'drawers'],
+    photo: '/studio/discovery/pantry.webp',
+    alt: 'Pantry shelves lined with glass jars of grains and dry goods',
+    focus: '50% 50%',
+  },
+  {
+    id: 'coffee',
+    group: 'Applications',
+    name: 'Coffee stations',
+    prompt:
+      'Give the grinder and coffee maker a home together, with cups overhead and a place to set down a full mug.',
+    related: ['appliance-storage', 'open-shelves'],
+    photo: '/studio/discovery/coffee.webp',
+    alt: 'A coffee machine tucked under wooden display shelves',
+    focus: '45% 55%',
+  },
+  {
+    id: 'floating',
+    group: 'Applications',
+    name: 'Floating vanities',
+    prompt:
+      'Lifting the cabinet off the floor opens the sightline through a smaller bathroom. Where would you keep towels and everyday supplies?',
+    related: ['drawers', 'reeded'],
+    photo: '/studio/discovery/floating.webp',
+    alt: 'A wall-hung vanity with open floor visible beneath it',
+    focus: '50% 62%',
+  },
+  {
+    id: 'furniture-vanity',
+    group: 'Applications',
+    name: 'Furniture-style vanities',
+    prompt:
+      'Legs and a freestanding silhouette give a washstand the proportions of a piece of furniture. Consider how much enclosed storage you need.',
+    related: ['inset', 'hardware', 'framing'],
+    photo: '/studio/discovery/furniture-vanity.webp',
+    alt: 'A freestanding washstand with slender legs and a vessel basin',
+    focus: '50% 62%',
   },
 ];
