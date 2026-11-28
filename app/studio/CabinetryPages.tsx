@@ -177,26 +177,28 @@ export function Discovery() {
             <p className="cab-group">{idea.group}</p>
             <h1 id="cab-idea-name">{idea.name}</h1>
             <p>{idea.prompt}</p>
-            <div
-              className="cab-reactions"
-              role="group"
-              aria-labelledby="cab-idea-name"
-            >
-              <button
-                type="button"
-                aria-pressed={params.getAll('save').includes(idea.id)}
-                onClick={() => reactToIdea('save')}
+            {idea.group !== 'Rooms' && (
+              <div
+                className="cab-reactions"
+                role="group"
+                aria-labelledby="cab-idea-name"
               >
-                I like this
-              </button>
-              <button
-                type="button"
-                aria-pressed={params.getAll('dislike').includes(idea.id)}
-                onClick={() => reactToIdea('dislike')}
-              >
-                Not for me
-              </button>
-            </div>
+                <button
+                  type="button"
+                  aria-pressed={params.getAll('save').includes(idea.id)}
+                  onClick={() => reactToIdea('save')}
+                >
+                  I like this
+                </button>
+                <button
+                  type="button"
+                  aria-pressed={params.getAll('dislike').includes(idea.id)}
+                  onClick={() => reactToIdea('dislike')}
+                >
+                  Not for me
+                </button>
+              </div>
+            )}
           </div>
         </section>
         <section className="cab-related" aria-labelledby="cab-related-title">
