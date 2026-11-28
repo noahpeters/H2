@@ -21,3 +21,8 @@ These reference photographs illustrate cabinetry ideas. All Pexels images below 
 | coffee | [Amar Preciado](https://www.pexels.com/photo/a-coffee-machine-is-on-a-counter-in-a-kitchen-28097273/) | Pexels License |
 | floating | [Christian Cortsen](https://www.pexels.com/photo/bathroom-27460891/) | Pexels License |
 | furniture-vanity | [Beyzanur K.](https://www.pexels.com/photo/vintage-bathroom-in-house-21628880/) | Pexels License |
+| full-overlay | [Tomwsulcer](https://commons.wikimedia.org/wiki/File:Kitchen_cabinets_drawers_installed.jpg) | Public domain |
+| partial-overlay | [Peter Vang](https://www.pexels.com/photo/cozy-traditional-kitchen-with-wooden-cabinets-35505446/) | Pexels License |
+| slab | [Tomwsulcer](https://commons.wikimedia.org/wiki/File:Kitchen_design_at_a_store_in_NJ_6.jpg) | CC0 |
+| frameless | [Kotivalo](https://commons.wikimedia.org/wiki/File:Integrated_kitchen_with_lower_cabinets_open.jpg) | [CC BY-SA 3.0](https://creativecommons.org/licenses/by-sa/3.0/) |
+| hinges | [Dvortygirl](https://commons.wikimedia.org/wiki/File:Euro_hinge_1.jpg) | [CC BY-SA 3.0](https://creativecommons.org/licenses/by-sa/3.0/) |
