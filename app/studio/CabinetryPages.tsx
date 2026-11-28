@@ -136,18 +136,21 @@ function IdeaPhoto({
 }
 
 export function Discovery() {
-  const [params] = useSearchParams();
+  const [params, setParams] = useSearchParams();
   const idea =
     cabinetryIdeas.find((item) => item.id === params.get('idea')) ??
     cabinetryIdeas[0];
-  const saved = params.getAll('save').includes(idea.id);
-  function locationFor(id: string, toggle = false) {
+  function reactToIdea(reaction: 'save' | 'dislike') {
+    const next = new URLSearchParams(params);
+    const wasSelected = next.getAll(reaction).includes(idea.id);
+    next.delete('save', idea.id);
+    next.delete('dislike', idea.id);
+    if (!wasSelected) next.append(reaction, idea.id);
+    setParams(next, {replace: true, preventScrollReset: true});
+  }
+  function locationFor(id: string) {
     const next = new URLSearchParams(params);
     next.set('idea', id);
-    if (toggle) {
-      if (saved) next.delete('save', id);
-      else next.append('save', id);
-    }
     return {pathname: base + '/discover', search: next.toString()};
   }
   return (
@@ -174,13 +177,26 @@ export function Discovery() {
             <p className="cab-group">{idea.group}</p>
             <h1 id="cab-idea-name">{idea.name}</h1>
             <p>{idea.prompt}</p>
-            <Link
-              preventScrollReset
-              className="cab-bookmark"
-              to={locationFor(idea.id, true)}
+            <div
+              className="cab-reactions"
+              role="group"
+              aria-labelledby="cab-idea-name"
             >
-              {saved ? 'Remove from my project' : 'Save to my project'}
-            </Link>
+              <button
+                type="button"
+                aria-pressed={params.getAll('save').includes(idea.id)}
+                onClick={() => reactToIdea('save')}
+              >
+                I like this
+              </button>
+              <button
+                type="button"
+                aria-pressed={params.getAll('dislike').includes(idea.id)}
+                onClick={() => reactToIdea('dislike')}
+              >
+                Not for me
+              </button>
+            </div>
           </div>
         </section>
         <section className="cab-related" aria-labelledby="cab-related-title">

@@ -20,7 +20,7 @@ it('keeps saved ideas and campaign attribution across independently addressable 
     {initialEntries: [base + '/discover?idea=vanity&utm_source=ad']},
   );
   render(<RouterProvider router={router} />);
-  fireEvent.click(screen.getByRole('link', {name: 'Save to my project'}));
+  fireEvent.click(screen.getByRole('button', {name: 'I like this'}));
   fireEvent.click(screen.getByRole('link', {name: 'Our process'}));
   fireEvent.click(
     await screen.findByRole('link', {name: /Talk about your room/}),
@@ -38,8 +38,8 @@ it('lets visitors follow a photographed detail and return to a saved room', asyn
     {initialEntries: [base + '/discover?idea=vanity']},
   );
   render(<RouterProvider router={router} />);
-  fireEvent.click(screen.getByRole('link', {name: 'Save to my project'}));
-  await screen.findByRole('link', {name: 'Remove from my project'});
+  fireEvent.click(screen.getByRole('button', {name: 'I like this'}));
+  await screen.findByRole('button', {name: 'I like this', pressed: true});
   fireEvent.click(screen.getByRole('link', {name: 'Reeded fronts'}));
   expect(
     await screen.findByRole('heading', {level: 1, name: 'Reeded fronts'}),
@@ -47,6 +47,15 @@ it('lets visitors follow a photographed detail and return to a saved room', asyn
   expect(screen.getByRole('img')).toHaveAccessibleName(/vertical ribs/);
   fireEvent.click(screen.getAllByRole('link', {name: 'Bathroom vanity'})[0]);
   expect(
-    await screen.findByRole('link', {name: 'Remove from my project'}),
+    await screen.findByRole('button', {name: 'I like this', pressed: true}),
   ).toBeVisible();
+  fireEvent.click(screen.getByRole('button', {name: 'Not for me'}));
+  await screen.findByRole('button', {name: 'Not for me', pressed: true});
+  expect(
+    screen.getByRole('button', {name: 'I like this', pressed: false}),
+  ).toBeVisible();
+  expect(router.state.location.search).not.toContain('save=vanity');
+  fireEvent.click(screen.getByRole('button', {name: 'Not for me'}));
+  await screen.findByRole('button', {name: 'Not for me', pressed: false});
+  expect(router.state.location.search).not.toContain('dislike=vanity');
 });

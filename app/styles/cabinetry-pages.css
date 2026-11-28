@@ -97,7 +97,7 @@
   margin-bottom: 1rem;
 }
 .cab-room-nav a,
-.cab-bookmark,
+.cab-reactions button,
 .cab-discuss a {
   display: inline-flex;
   align-items: center;
@@ -107,11 +107,27 @@
   font-size: 0.95rem;
 }
 .cab-room-nav a[aria-current],
-.cab-bookmark,
+.cab-reactions button[aria-pressed='true'],
 .cab-discuss a {
   background: var(--forest);
   color: var(--paper);
   opacity: 1;
+}
+.cab-reactions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+}
+.cab-reactions button {
+  border: 1px solid var(--forest);
+  background: transparent;
+  color: var(--forest);
+  cursor: pointer;
+  font-family: inherit;
+}
+.cab-reactions button:focus-visible {
+  outline: 2px solid var(--forest);
+  outline-offset: 3px;
 }
 .cab-subject {
   position: relative;
