@@ -117,99 +117,95 @@ export function Process() {
   );
 }
 
+function IdeaPhoto({
+  idea,
+  decorative = false,
+}: {
+  idea: (typeof cabinetryIdeas)[number];
+  decorative?: boolean;
+}) {
+  return (
+    <img
+      src={idea.photo}
+      alt={decorative ? '' : idea.alt}
+      style={{
+        objectPosition: idea.focus,
+      }}
+    />
+  );
+}
+
 export function Discovery() {
   const [params] = useSearchParams();
-  const focused = cabinetryIdeas.find((x) => x.id === params.get('idea'));
-  const selected = cabinetryIdeas.filter((x) =>
-    params.getAll('save').includes(x.id),
-  );
-  function ideaLink(id: string, toggle = false) {
+  const idea =
+    cabinetryIdeas.find((item) => item.id === params.get('idea')) ??
+    cabinetryIdeas[0];
+  const saved = params.getAll('save').includes(idea.id);
+  function locationFor(id: string, toggle = false) {
     const next = new URLSearchParams(params);
     next.set('idea', id);
     if (toggle) {
-      const ids = new Set(selected.map((x) => x.id));
-      if (ids.has(id)) ids.delete(id);
-      else ids.add(id);
-      next.delete('save');
-      for (const saved of ids) next.append('save', saved);
+      if (saved) next.delete('save', id);
+      else next.append('save', id);
     }
-    return {
-      pathname: base + '/discover',
-      search: next.toString(),
-      hash: '#idea',
-    };
+    return {pathname: base + '/discover', search: next.toString()};
   }
   return (
     <CabinetryPage>
-      <section className="cab-body">
-        <p className="eyebrow">Guided project discovery</p>
-        <h1>Find ideas for your room.</h1>
-        <p>
-          Choose a room or a detail. Save what interests you to bring it into
-          your conversation with us.
-        </p>
-        <div className="cab-explore">
-          <div>
-            {Array.from(new Set(cabinetryIdeas.map((x) => x.group))).map(
-              (group) => (
-                <section key={group}>
-                  <h2>{group}</h2>
-                  <div className="cab-tags">
-                    {cabinetryIdeas
-                      .filter((x) => x.group === group)
-                      .map((x) => (
-                        <Link
-                          key={x.id}
-                          aria-current={focused === x ? 'true' : undefined}
-                          to={ideaLink(x.id)}
-                        >
-                          {x.name}
-                        </Link>
-                      ))}
-                  </div>
-                </section>
-              ),
-            )}
+      <div className="cab-viewer">
+        <nav className="cab-room-nav" aria-label="Explore by room">
+          {cabinetryIdeas
+            .filter((item) => item.group === 'Rooms')
+            .map((room) => (
+              <Link
+                key={room.id}
+                aria-current={room.id === idea.id ? 'page' : undefined}
+                to={locationFor(room.id)}
+              >
+                {room.name}
+              </Link>
+            ))}
+        </nav>
+        <section className="cab-subject" aria-labelledby="cab-idea-name">
+          <div className="cab-photo">
+            <IdeaPhoto idea={idea} />
           </div>
-          <aside id="idea">
-            {focused ? (
-              <>
-                <h2>{focused.name}</h2>
-                <p>{focused.prompt}</p>
-                <Link className="cab-action" to={ideaLink(focused.id, true)}>
-                  {selected.includes(focused)
-                    ? 'Remove from my project'
-                    : 'Save to my project'}
-                </Link>
-                <h3>Related ideas</h3>
-                <div className="cab-tags">
-                  {cabinetryIdeas
-                    .filter((x) => focused.related.includes(x.id))
-                    .map((x) => (
-                      <Link key={x.id} to={ideaLink(x.id)}>
-                        {x.name}
-                      </Link>
-                    ))}
-                </div>
-              </>
-            ) : (
-              <img
-                src="/studio/images/reeded-vanity.webp"
-                alt="Reeded wood vanity by From Trees"
-              />
-            )}
-            <h3>Your project</h3>
-            <p>
-              {selected.length
-                ? selected.map((x) => x.name).join(' · ')
-                : 'You can get in touch at any point.'}
-            </p>
-            <Link to={{pathname: base + '/contact', search: params.toString()}}>
-              Discuss your project →
+          <div className="cab-caption" aria-live="polite">
+            <p className="cab-group">{idea.group}</p>
+            <h1 id="cab-idea-name">{idea.name}</h1>
+            <p>{idea.prompt}</p>
+            <Link
+              preventScrollReset
+              className="cab-bookmark"
+              to={locationFor(idea.id, true)}
+            >
+              {saved ? 'Remove from my project' : 'Save to my project'}
             </Link>
-          </aside>
+          </div>
+        </section>
+        <section className="cab-related" aria-labelledby="cab-related-title">
+          <h2 id="cab-related-title">Explore the details</h2>
+          <div className="cab-card-grid">
+            {idea.related.map((id) => {
+              const detail = cabinetryIdeas.find((item) => item.id === id)!;
+              return (
+                <Link key={id} className="cab-detail-card" to={locationFor(id)}>
+                  <div className="cab-thumb">
+                    <IdeaPhoto idea={detail} decorative />
+                  </div>
+                  <span>{detail.name}</span>
+                  <span aria-hidden="true">↗</span>
+                </Link>
+              );
+            })}
+          </div>
+        </section>
+        <div className="cab-discuss">
+          <Link to={{pathname: base + '/contact', search: params.toString()}}>
+            Discuss your project →
+          </Link>
         </div>
-      </section>
+      </div>
     </CabinetryPage>
   );
 }

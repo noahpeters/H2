@@ -17,14 +17,12 @@
   height: 36px;
   object-fit: contain;
 }
-.cabinetry-pages nav,
-.cab-tags {
+.cabinetry-pages nav {
   display: flex;
   flex-wrap: wrap;
   gap: 0.8rem 1.4rem;
 }
-.cabinetry-pages nav a[aria-current],
-.cab-tags [aria-current] {
+.cabinetry-pages nav a[aria-current] {
   text-decoration: underline;
   text-underline-offset: 0.3em;
 }
@@ -75,32 +73,6 @@
   gap: clamp(2rem, 6vw, 7rem);
   margin-top: 2rem;
 }
-.cab-tags a,
-.cab-action {
-  display: inline-block;
-  border: 1px solid var(--line);
-  padding: 0.6rem 0.85rem;
-}
-.cab-tags {
-  gap: 0.5rem;
-}
-.cab-explore aside {
-  align-self: start;
-  background: var(--forest);
-  color: var(--paper);
-  padding: 2rem;
-}
-.cab-explore aside img {
-  max-height: 15rem;
-  width: 100%;
-  object-fit: cover;
-}
-.cab-explore aside a {
-  color: inherit;
-}
-.cab-explore h3 {
-  margin-top: 1.5rem;
-}
 @media (max-width: 760px) {
   .cab-feature,
   .cab-explore {
@@ -112,5 +84,148 @@
   }
   .cabinetry-pages nav {
     gap: 0.75rem;
+  }
+}
+
+.cab-viewer {
+  max-width: 80rem;
+  margin: 0 auto;
+  padding: clamp(1rem, 3vw, 3rem);
+}
+.cabinetry-pages .cab-room-nav {
+  gap: 0.4rem;
+  margin-bottom: 1rem;
+}
+.cab-room-nav a,
+.cab-bookmark,
+.cab-discuss a {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  padding: 0.5rem 1.05rem;
+  border-radius: 2rem;
+  font-size: 0.95rem;
+}
+.cab-room-nav a[aria-current],
+.cab-bookmark,
+.cab-discuss a {
+  background: var(--forest);
+  color: var(--paper);
+  opacity: 1;
+}
+.cab-subject {
+  position: relative;
+  isolation: isolate;
+  display: flex;
+  align-items: flex-end;
+  min-height: clamp(26rem, 38vw, 34rem);
+  padding: clamp(1rem, 3vw, 2.5rem);
+  border-radius: 1.25rem;
+  overflow: hidden;
+}
+.cab-photo,
+.cab-thumb {
+  overflow: hidden;
+  background: #ddd1ba;
+}
+.cab-photo {
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+}
+.cab-viewer img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+.cab-caption {
+  max-width: 28rem;
+  background: rgba(255, 250, 237, 0.94);
+  backdrop-filter: blur(14px);
+  padding: clamp(1rem, 2vw, 1.75rem);
+  border-radius: 0.8rem;
+  color: var(--forest);
+}
+.cab-caption .cab-group {
+  font-size: 0.82rem;
+  margin: 0;
+  letter-spacing: 0.06em;
+}
+.cab-caption h1 {
+  font:
+    normal clamp(2.25rem, 4.1vw, 4rem)/1 Georgia,
+    serif;
+  letter-spacing: -0.045em;
+  margin: 0.15em 0;
+}
+.cab-caption p {
+  margin: 0.65rem 0 1rem;
+}
+.cab-related h2 {
+  font:
+    normal clamp(1.5rem, 2.3vw, 2.25rem)/1.2 Georgia,
+    serif;
+  margin: 1.5rem 0 0.75rem;
+}
+.cab-card-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 12rem), 1fr));
+  gap: 1rem;
+}
+.cab-detail-card {
+  display: grid;
+  grid-template-columns: 1fr auto;
+  align-items: center;
+  gap: 0.55rem;
+  font-weight: 600;
+}
+.cab-thumb {
+  grid-column: 1/-1;
+  aspect-ratio: 2/1;
+  border-radius: 0.75rem;
+}
+.cab-viewer a:hover {
+  text-decoration: underline;
+  text-underline-offset: 0.22em;
+}
+.cab-discuss {
+  display: flex;
+  justify-content: flex-end;
+  padding-top: 1rem;
+  margin-top: 1.5rem;
+  border-top: 1px solid var(--line);
+}
+@media (max-width: 640px) {
+  .cabinetry-pages .cab-room-nav {
+    gap: 0.2rem;
+  }
+  .cab-room-nav a {
+    padding: 0.4rem 0.65rem;
+    font-size: 0.85rem;
+  }
+  .cab-subject {
+    min-height: 0;
+    display: block;
+    padding: 0;
+    background: #f5edda;
+  }
+  .cab-photo {
+    position: relative;
+    aspect-ratio: 16/10;
+    z-index: 0;
+  }
+  .cab-caption {
+    max-width: none;
+    padding: 1rem;
+    background: #f5edda;
+    border-radius: 0;
+  }
+  .cab-card-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 1rem 0.75rem;
+  }
+  .cab-thumb {
+    aspect-ratio: 4/3;
   }
 }
