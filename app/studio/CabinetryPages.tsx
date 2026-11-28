@@ -1,6 +1,6 @@
 import {Link, NavLink, useLocation, useSearchParams} from 'react-router';
 import type {ReactNode} from 'react';
-import {cabinetryIdeas} from './cabinetryIdeas';
+import {cabinetryCategories, cabinetryIdeas} from './cabinetryIdeas';
 import {CONSULTATION_URL} from './consultation';
 import studioStyles from '~/styles/studio.css?url';
 import cabinetryStyles from '~/styles/cabinetry-pages.css?url';
@@ -135,87 +135,153 @@ function IdeaPhoto({
   );
 }
 
+const rooms = cabinetryIdeas.filter((idea) => idea.group === 'Rooms');
+const ideasById = new Map(cabinetryIdeas.map((idea) => [idea.id, idea]));
+const photoCredits: Record<string, [string, string]> = {
+  frameless: ['Kotivalo', 'Integrated_kitchen_with_lower_cabinets_open.jpg'],
+  hinges: ['Dvortygirl', 'Euro_hinge_1.jpg'],
+};
+
 export function Discovery() {
   const [params, setParams] = useSearchParams();
-  const idea =
-    cabinetryIdeas.find((item) => item.id === params.get('idea')) ??
-    cabinetryIdeas[0];
-  function reactToIdea(reaction: 'save' | 'dislike') {
+  const legacyIdea = params.get('idea') ?? '';
+  const category =
+    cabinetryCategories.find(
+      (item) => item.id === (params.get('category') ?? legacyIdea),
+    ) ?? cabinetryCategories.find((item) => item.options.includes(legacyIdea));
+  const room =
+    rooms.find(
+      (item) =>
+        item.id === (category?.room ?? params.get('room') ?? legacyIdea),
+    ) ?? rooms[0];
+  const categories = cabinetryCategories.filter(
+    (item) => !item.room || item.room === room.id,
+  );
+
+  function locationFor(roomId: string, categoryId?: string) {
     const next = new URLSearchParams(params);
-    const wasSelected = next.getAll(reaction).includes(idea.id);
-    next.delete('save', idea.id);
-    next.delete('dislike', idea.id);
-    if (!wasSelected) next.append(reaction, idea.id);
-    setParams(next, {replace: true, preventScrollReset: true});
-  }
-  function locationFor(id: string) {
-    const next = new URLSearchParams(params);
-    next.set('idea', id);
+    next.delete('idea');
+    next.set('room', roomId);
+    if (categoryId) next.set('category', categoryId);
+    else next.delete('category');
     return {pathname: base + '/discover', search: next.toString()};
   }
+  function reactToIdea(id: string, reaction: 'save' | 'dislike') {
+    const next = new URLSearchParams(params);
+    const selected = next.getAll(reaction).includes(id);
+    next.delete('save', id);
+    next.delete('dislike', id);
+    if (!selected) next.append(reaction, id);
+    setParams(next, {replace: true, preventScrollReset: true});
+  }
+
   return (
     <CabinetryPage>
       <div className="cab-viewer">
         <nav className="cab-room-nav" aria-label="Explore by room">
-          {cabinetryIdeas
-            .filter((item) => item.group === 'Rooms')
-            .map((room) => (
-              <Link
-                key={room.id}
-                aria-current={room.id === idea.id ? 'page' : undefined}
-                to={locationFor(room.id)}
-              >
-                {room.name}
-              </Link>
-            ))}
+          {rooms.map((item) => (
+            <Link
+              key={item.id}
+              to={locationFor(item.id)}
+              aria-current={item.id === room.id ? 'location' : undefined}
+            >
+              {item.name}
+            </Link>
+          ))}
         </nav>
-        <section className="cab-subject" aria-labelledby="cab-idea-name">
-          <div className="cab-photo">
-            <IdeaPhoto idea={idea} />
-          </div>
-          <div className="cab-caption" aria-live="polite">
-            <p className="cab-group">{idea.group}</p>
-            <h1 id="cab-idea-name">{idea.name}</h1>
-            <p>{idea.prompt}</p>
-            {idea.group !== 'Rooms' && (
-              <div
-                className="cab-reactions"
-                role="group"
-                aria-labelledby="cab-idea-name"
-              >
-                <button
-                  type="button"
-                  aria-pressed={params.getAll('save').includes(idea.id)}
-                  onClick={() => reactToIdea('save')}
-                >
-                  I like this
-                </button>
-                <button
-                  type="button"
-                  aria-pressed={params.getAll('dislike').includes(idea.id)}
-                  onClick={() => reactToIdea('dislike')}
-                >
-                  Not for me
-                </button>
-              </div>
-            )}
-          </div>
-        </section>
+        {category ? (
+          <section className="cab-options" aria-labelledby="category-name">
+            <Link to={locationFor(room.id)}>← All categories</Link>
+            <h1 id="category-name">{category.name}</h1>
+            <p>{category.prompt}</p>
+            <div className="cab-option-grid">
+              {category.options.map((id) => {
+                const idea = ideasById.get(id)!;
+                const credit = photoCredits[id];
+                return (
+                  <article key={id} className="cab-option">
+                    <div className="cab-thumb">
+                      <IdeaPhoto idea={idea} />
+                    </div>
+                    <h2>{idea.name}</h2>
+                    <p>{idea.prompt}</p>
+                    <div
+                      role="group"
+                      aria-label={idea.name}
+                      className="cab-reactions"
+                    >
+                      <button
+                        type="button"
+                        aria-pressed={params.getAll('save').includes(id)}
+                        onClick={() => reactToIdea(id, 'save')}
+                      >
+                        I like this
+                      </button>
+                      <button
+                        type="button"
+                        aria-pressed={params.getAll('dislike').includes(id)}
+                        onClick={() => reactToIdea(id, 'dislike')}
+                      >
+                        Not for me
+                      </button>
+                    </div>
+                    {credit && (
+                      <small>
+                        Photo by{' '}
+                        <a
+                          href={
+                            'https://commons.wikimedia.org/wiki/File:' +
+                            credit[1]
+                          }
+                        >
+                          {credit[0]}
+                        </a>{' '}
+                        ·{' '}
+                        <a href="https://creativecommons.org/licenses/by-sa/3.0/">
+                          CC BY-SA 3.0
+                        </a>{' '}
+                        · resized and cropped
+                      </small>
+                    )}
+                  </article>
+                );
+              })}
+            </div>
+          </section>
+        ) : (
+          <section className="cab-subject">
+            <div className="cab-photo">
+              <IdeaPhoto idea={room} />
+            </div>
+            <div className="cab-caption">
+              <h1>{room.name}</h1>
+              <p>{room.prompt}</p>
+            </div>
+          </section>
+        )}
         <section className="cab-related" aria-labelledby="cab-related-title">
-          <h2 id="cab-related-title">Explore the details</h2>
+          <h2 id="cab-related-title">
+            {category ? 'Explore another category' : 'Choose a category'}
+          </h2>
           <div className="cab-card-grid">
-            {idea.related.map((id) => {
-              const detail = cabinetryIdeas.find((item) => item.id === id)!;
-              return (
-                <Link key={id} className="cab-detail-card" to={locationFor(id)}>
+            {categories
+              .filter((item) => item !== category)
+              .map((item) => (
+                <Link
+                  key={item.id}
+                  className="cab-detail-card"
+                  to={locationFor(room.id, item.id)}
+                >
                   <div className="cab-thumb">
-                    <IdeaPhoto idea={detail} decorative />
+                    <IdeaPhoto
+                      idea={ideasById.get(item.options[0])!}
+                      decorative
+                    />
                   </div>
-                  <span>{detail.name}</span>
-                  <span aria-hidden="true">↗</span>
+                  <span>{item.name}</span>
+                  <span aria-hidden="true">→</span>
                 </Link>
-              );
-            })}
+              ))}
           </div>
         </section>
         <div className="cab-discuss">

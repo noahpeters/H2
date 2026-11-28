@@ -245,3 +245,48 @@
     aspect-ratio: 4/3;
   }
 }
+
+.cab-options {
+  padding: 1.5rem 0 2rem;
+}
+.cab-options > a,
+.cab-option small a {
+  text-decoration: underline;
+  text-underline-offset: 0.2em;
+}
+.cab-options h1 {
+  font:
+    normal clamp(2.5rem, 5vw, 4rem)/1.05 Georgia,
+    serif;
+  margin: 1.25rem 0 0.4rem;
+}
+.cab-option-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 17rem), 1fr));
+  gap: clamp(1rem, 2vw, 2rem);
+  margin-top: 1.5rem;
+}
+.cab-option {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+}
+.cab-option .cab-thumb {
+  width: 100%;
+  aspect-ratio: 4/3;
+}
+.cab-option h2 {
+  font:
+    normal 1.6rem/1.15 Georgia,
+    serif;
+  margin: 0.8rem 0 0;
+}
+.cab-option p {
+  margin: 0.45rem 0 1rem;
+}
+.cab-option .cab-reactions {
+  margin-top: auto;
+}
+.cab-option small {
+  margin-top: 0.7rem;
+}

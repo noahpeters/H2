@@ -1,4 +1,10 @@
-import {cleanup, fireEvent, render, screen} from '@testing-library/react';
+import {
+  cleanup,
+  fireEvent,
+  render,
+  screen,
+  within,
+} from '@testing-library/react';
 import {createMemoryRouter, RouterProvider} from 'react-router';
 import {afterEach, expect, it} from 'vitest';
 import {base, Discovery, Process} from './CabinetryPages';
@@ -20,7 +26,12 @@ it('keeps saved ideas and campaign attribution across independently addressable 
     {initialEntries: [base + '/discover?idea=floating&utm_source=ad']},
   );
   render(<RouterProvider router={router} />);
-  fireEvent.click(screen.getByRole('button', {name: 'I like this'}));
+  fireEvent.click(
+    within(screen.getByRole('group', {name: 'Floating vanities'})).getByRole(
+      'button',
+      {name: 'I like this'},
+    ),
+  );
   fireEvent.click(screen.getByRole('link', {name: 'Our process'}));
   fireEvent.click(
     await screen.findByRole('link', {name: /Talk about your room/}),
@@ -32,35 +43,45 @@ it('keeps saved ideas and campaign attribution across independently addressable 
   expect(router.state.location.search).toContain('utm_source=ad');
 });
 
-it('lets visitors follow a photographed detail and return to a liked detail without rating the room', async () => {
+it('compares several options per category and keeps independent reactions while browsing', async () => {
   const router = createMemoryRouter(
     [{path: base + '/discover', element: <Discovery />}],
-    {initialEntries: [base + '/discover?idea=vanity']},
+    {initialEntries: [base + '/discover?idea=vanity&utm_source=ad']},
   );
   render(<RouterProvider router={router} />);
-  expect(screen.queryByRole('button', {name: 'I like this'})).toBeNull();
-  expect(screen.queryByRole('button', {name: 'Not for me'})).toBeNull();
-  fireEvent.click(screen.getByRole('link', {name: 'Reeded fronts'}));
-  expect(
-    await screen.findByRole('heading', {level: 1, name: 'Reeded fronts'}),
-  ).toBeVisible();
-  expect(screen.getByRole('img')).toHaveAccessibleName(/vertical ribs/);
-  fireEvent.click(screen.getByRole('button', {name: 'I like this'}));
-  await screen.findByRole('button', {name: 'I like this', pressed: true});
-  fireEvent.click(screen.getAllByRole('link', {name: 'Bathroom vanity'})[0]);
+  expect(screen.queryByRole('button')).toBeNull();
+  expect(screen.queryByRole('link', {name: 'Kitchen features'})).toBeNull();
+  const open = (name: string) =>
+    fireEvent.click(screen.getByRole('link', {name}));
+  const reaction = (option: string, name: string) =>
+    within(screen.getByRole('group', {name: option})).getByRole('button', {
+      name,
+    });
+  open('Door fitting');
+  await screen.findByRole('heading', {name: 'Door fitting'});
+  for (const name of ['Inset doors', 'Partial overlay', 'Full overlay'])
+    expect(screen.getByRole('group', {name})).toBeVisible();
+  fireEvent.click(reaction('Inset doors', 'I like this'));
+  fireEvent.click(reaction('Partial overlay', 'I like this'));
+  open('Cabinet construction');
+  await screen.findByRole('heading', {name: 'Cabinet construction'});
+  fireEvent.click(reaction('Frameless construction', 'Not for me'));
+  open('Door fitting');
+  await screen.findByRole('heading', {name: 'Door fitting'});
+  expect(reaction('Inset doors', 'I like this')).toHaveAttribute(
+    'aria-pressed',
+    'true',
+  );
+  expect(reaction('Partial overlay', 'I like this')).toHaveAttribute(
+    'aria-pressed',
+    'true',
+  );
+  fireEvent.click(reaction('Inset doors', 'Not for me'));
+  expect(router.state.location.search).not.toContain('save=inset');
+  fireEvent.click(reaction('Inset doors', 'Not for me'));
+  expect(router.state.location.search).not.toContain('dislike=inset');
+  expect(router.state.location.search).toContain('dislike=frameless');
+  open('← All categories');
   await screen.findByRole('heading', {name: 'Bathroom vanity'});
-  expect(screen.queryByRole('group', {name: 'Bathroom vanity'})).toBeNull();
-  fireEvent.click(screen.getByRole('link', {name: 'Reeded fronts'}));
-  expect(
-    await screen.findByRole('button', {name: 'I like this', pressed: true}),
-  ).toBeVisible();
-  fireEvent.click(screen.getByRole('button', {name: 'Not for me'}));
-  await screen.findByRole('button', {name: 'Not for me', pressed: true});
-  expect(
-    screen.getByRole('button', {name: 'I like this', pressed: false}),
-  ).toBeVisible();
-  expect(router.state.location.search).not.toContain('save=reeded');
-  fireEvent.click(screen.getByRole('button', {name: 'Not for me'}));
-  await screen.findByRole('button', {name: 'Not for me', pressed: false});
-  expect(router.state.location.search).not.toContain('dislike=reeded');
+  expect(router.state.location.search).toContain('utm_source=ad');
 });
