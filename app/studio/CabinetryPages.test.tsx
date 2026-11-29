@@ -116,6 +116,7 @@ it('opens older oak links and lets visitors like each grain independently', () =
   for (const name of [
     'Rift-sawn white oak',
     'Plain-sawn (flat-sawn) white oak',
+    'Quarter-sawn white oak',
   ]) {
     const like = within(screen.getByRole('group', {name})).getByRole('button', {
       name: 'I like this',
@@ -125,5 +126,10 @@ it('opens older oak links and lets visitors like each grain independently', () =
   }
   expect(
     new URLSearchParams(router.state.location.search).getAll('save'),
-  ).toEqual(['white-oak', 'rift-sawn-white-oak', 'plain-sawn-white-oak']);
+  ).toEqual([
+    'white-oak',
+    'rift-sawn-white-oak',
+    'plain-sawn-white-oak',
+    'quarter-sawn-white-oak',
+  ]);
 });

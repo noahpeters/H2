@@ -74,9 +74,9 @@ export const cabinetryIdeas = [
     group: 'Materials & finishes',
     name: 'Rift-sawn white oak',
     prompt:
-      'Fine, nearly parallel lines run the length of the front. Follow the fine stripes across the sample.',
+      'Fine, nearly parallel lines give a door or drawer front an even grain.',
     photo: '/studio/discovery/rift-sawn-white-oak.webp',
-    alt: 'Black-and-white rift-cut white oak sample with closely spaced straight grain',
+    alt: 'Light tan oak with fine diagonal lines across the board',
     focus: '50% 50%',
   },
   {
@@ -86,7 +86,17 @@ export const cabinetryIdeas = [
     prompt:
       'Growth rings sweep across the front in wider curves. On a larger door, they can form cathedral-shaped arches.',
     photo: '/studio/discovery/plain-sawn-white-oak.webp',
-    alt: 'Black-and-white flat-cut white oak sample showing sweeping curved growth rings',
+    alt: 'Layered arches in the grain of a plain-sawn white oak panel',
+    focus: '50% 50%',
+  },
+  {
+    id: 'quarter-sawn-white-oak',
+    group: 'Materials & finishes',
+    name: 'Quarter-sawn white oak',
+    prompt:
+      'Pale ribbons called ray flecks cross the straight grain. Look for the little flashes of light across this board.',
+    photo: '/studio/discovery/quarter-sawn-white-oak.webp',
+    alt: 'Quarter-sawn white oak with pale ray flecks crossing the lengthwise grain',
     focus: '50% 50%',
   },
   {
@@ -352,8 +362,13 @@ export const cabinetryCategories = [
     photo: '/studio/discovery/cover-finishes.webp',
     name: 'Materials & finishes',
     prompt:
-      'Compare the two white oak cuts in black and white to see how the grain runs. Choose any finishes you like.',
-    options: ['rift-sawn-white-oak', 'plain-sawn-white-oak', 'painted'],
+      'Compare three cuts of white oak from our shop, or explore painted cabinetry. Choose any finishes you like.',
+    options: [
+      'rift-sawn-white-oak',
+      'plain-sawn-white-oak',
+      'quarter-sawn-white-oak',
+      'painted',
+    ],
   },
   {
     id: 'trim',

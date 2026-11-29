@@ -41,7 +41,4 @@ The picker captions identify the approved crops.
 
 ## White oak grain samples
 
-The two monochrome crops compare figure. Both depict white oak veneer.
-
-- Rift-sawn white oak uses Figure 4, “Rift-sliced white oak,” from J. F. Lutz, U.S. Forest Products Laboratory, [Techniques for Peeling, Slicing, and Drying Veneer](https://www.govinfo.gov/content/pkg/GOVPUB-A13-PURL-gpo182701/pdf/GOVPUB-A13-PURL-gpo182701.pdf#page=12). Public-domain US federal work. Cropped and adjusted for contrast.
-- Plain-sawn white oak uses the tangential section of Quercus alba from Romeyn B. Hough’s public-domain [The American Woods](https://archive.org/details/americanwoodsexh02hougrich/page/n93/mode/1up), plate 38. Cropped directly from the digitized plate and converted to monochrome.
+From Trees supplied one color photograph for the three material cards. In the original, the left board is rift-sawn, the center panel is plain-sawn, and the right board is quarter-sawn. Each crop isolates the corresponding sample and preserves the original color.
