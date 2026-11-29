@@ -106,3 +106,24 @@ it('opens cabinet hardware from an older hinge link and keeps reactions independ
   fireEvent.click(like);
   expect(router.state.location.search).toContain('save=bar-pulls');
 });
+
+it('opens older oak links and lets visitors like each grain independently', () => {
+  const router = createMemoryRouter(
+    [{path: base + '/discover', element: <Discovery />}],
+    {initialEntries: [base + '/discover?idea=white-oak&save=white-oak']},
+  );
+  render(<RouterProvider router={router} />);
+  for (const name of [
+    'Rift-sawn white oak',
+    'Plain-sawn (flat-sawn) white oak',
+  ]) {
+    const like = within(screen.getByRole('group', {name})).getByRole('button', {
+      name: 'I like this',
+    });
+    expect(like).toHaveAttribute('aria-pressed', 'false');
+    fireEvent.click(like);
+  }
+  expect(
+    new URLSearchParams(router.state.location.search).getAll('save'),
+  ).toEqual(['white-oak', 'rift-sawn-white-oak', 'plain-sawn-white-oak']);
+});

@@ -138,13 +138,19 @@ function IdeaPhoto({
 const rooms = cabinetryIdeas.filter((idea) => idea.group === 'Rooms');
 const ideasById = new Map(cabinetryIdeas.map((idea) => [idea.id, idea]));
 const photoCredits: Record<string, [string, string]> = {
-  frameless: ['Kotivalo', 'Integrated_kitchen_with_lower_cabinets_open.jpg'],
+  frameless: [
+    'Kotivalo',
+    'White_kitchen_with_cabinet_doors_and_drawers_opened_or_removed_so_that_real-life_stuff_can_be_seen_in_cabinets.jpg',
+  ],
 };
 
 export function Discovery() {
   const [params, setParams] = useSearchParams();
   const previousIdea = params.get('idea') ?? '';
-  const legacyIdea = previousIdea === 'hinges' ? 'hardware' : previousIdea;
+  const legacyIdea =
+    ({hinges: 'hardware', 'white-oak': 'finishes'} as Record<string, string>)[
+      previousIdea
+    ] ?? previousIdea;
   const category =
     cabinetryCategories.find(
       (item) => item.id === (params.get('category') ?? legacyIdea),
@@ -273,10 +279,7 @@ export function Discovery() {
                   to={locationFor(room.id, item.id)}
                 >
                   <div className="cab-thumb">
-                    <IdeaPhoto
-                      idea={ideasById.get(item.options[0])!}
-                      decorative
-                    />
+                    <img src={item.photo} alt="" loading="lazy" />
                   </div>
                   <span>{item.name}</span>
                   <span aria-hidden="true">→</span>
