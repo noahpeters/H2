@@ -112,9 +112,9 @@ export const cabinetryIdeas = [
   {
     id: 'hardware',
     group: 'Doors & details',
-    name: 'Pulls & hinges',
+    name: 'Cabinet hardware',
     prompt:
-      'Try the grip you prefer and consider the swing of each door beside the wall or the next cabinet.',
+      'Compare how each handle feels in your hand and looks against the cabinet front.',
     photo: '/studio/discovery/hardware.webp',
     alt: 'Dark metal cup pulls against the patina of wooden drawer fronts',
     focus: '60% 50%',
@@ -247,6 +247,17 @@ export const cabinetryIdeas = [
     focus: '50% 50%',
   },
   {
+    id: 'bar-pulls',
+    group: 'Details',
+    name: 'Bar pulls',
+    prompt:
+      'A straight bar gives your fingers room to wrap around the handle. A longer pull can emphasize the width of a drawer.',
+    photo: '/studio/discovery/bar-pulls.webp',
+    alt: 'Slim brass bar pulls mounted horizontally on dark paneled drawers',
+    focus: '50% 55%',
+  },
+  {
+    // Retain the label for earlier saved inquiry links.
     id: 'hinges',
     group: 'Details',
     name: 'Concealed hinges',
@@ -324,8 +335,9 @@ export const cabinetryCategories = [
   },
   {
     id: 'hardware',
-    name: 'Pulls & hinges',
-    prompt: 'Explore the pieces you touch and the fittings behind each door.',
-    options: ['cup-pulls', 'knobs', 'hinges'],
+    name: 'Cabinet hardware',
+    prompt:
+      'Compare the shapes and finishes of the handles you’ll reach for every day.',
+    options: ['cup-pulls', 'knobs', 'bar-pulls'],
   },
 ];

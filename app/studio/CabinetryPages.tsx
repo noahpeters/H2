@@ -139,12 +139,12 @@ const rooms = cabinetryIdeas.filter((idea) => idea.group === 'Rooms');
 const ideasById = new Map(cabinetryIdeas.map((idea) => [idea.id, idea]));
 const photoCredits: Record<string, [string, string]> = {
   frameless: ['Kotivalo', 'Integrated_kitchen_with_lower_cabinets_open.jpg'],
-  hinges: ['Dvortygirl', 'Euro_hinge_1.jpg'],
 };
 
 export function Discovery() {
   const [params, setParams] = useSearchParams();
-  const legacyIdea = params.get('idea') ?? '';
+  const previousIdea = params.get('idea') ?? '';
+  const legacyIdea = previousIdea === 'hinges' ? 'hardware' : previousIdea;
   const category =
     cabinetryCategories.find(
       (item) => item.id === (params.get('category') ?? legacyIdea),
