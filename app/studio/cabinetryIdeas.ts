@@ -6,8 +6,8 @@ export const cabinetryIdeas = [
     prompt:
       'Think through one meal. Where do you prep, reach for cookware, and put things away?',
     photo: '/studio/discovery/kitchen.webp',
-    alt: 'Warm oak kitchen with a long counter and glass-front wall cabinets',
-    focus: '50% 55%',
+    alt: 'Warm timber wall and island',
+    focus: '50% 50%',
   },
   {
     id: 'vanity',
@@ -16,8 +16,8 @@ export const cabinetryIdeas = [
     prompt:
       'Who shares the vanity? Plan drawer space around the sink, plumbing, and morning routines.',
     photo: '/studio/discovery/vanity.webp',
-    alt: 'A vessel sink on a wood vanity beside a tiled bathtub',
-    focus: '40% 66%',
+    alt: 'Oak double vanity beside a soaking tub',
+    focus: '50% 50%',
   },
   {
     id: 'built-ins',
@@ -26,8 +26,8 @@ export const cabinetryIdeas = [
     prompt:
       'Which books, screens, or speakers need a home? Consider what stays visible and what needs access behind a door.',
     photo: '/studio/discovery/built-ins.webp',
-    alt: 'Built-in bookshelves on either side of a living room fireplace',
-    focus: '65% 48%',
+    alt: 'White shelves around a dining nook',
+    focus: '50% 50%',
   },
   {
     id: 'open-shelves',
@@ -36,8 +36,8 @@ export const cabinetryIdeas = [
     prompt:
       'Measure the tallest object you want to display. Shelf spacing and depth can follow what you actually own.',
     photo: '/studio/discovery/open-shelves.webp',
-    alt: 'Open shelves beside a bank of wooden kitchen cabinets',
-    focus: '65% 35%',
+    alt: 'Thick timber shelves with handmade ceramics',
+    focus: '50% 50%',
   },
   {
     id: 'drawers',
@@ -46,8 +46,8 @@ export const cabinetryIdeas = [
     prompt:
       'Which things get lost at the back of a shelf? A drawer brings them into view, and its depth can follow the contents.',
     photo: '/studio/discovery/drawers.webp',
-    alt: 'Three open kitchen drawers with fitted utensil organizers',
-    focus: '48% 50%',
+    alt: 'Wooden cutlery insert in a deep drawer',
+    focus: '50% 50%',
   },
   {
     id: 'appliance-storage',
@@ -56,7 +56,7 @@ export const cabinetryIdeas = [
     prompt:
       'Which appliances stay out during the week? Their height and how you use them guide openings and door placement.',
     photo: '/studio/discovery/appliance-storage.webp',
-    alt: 'Integrated ovens fitted into a wall of tall kitchen cabinets',
+    alt: 'Green cabinet tower around an oven',
     focus: '50% 50%',
   },
   {
@@ -70,14 +70,44 @@ export const cabinetryIdeas = [
     focus: '50% 50%',
   },
   {
+    id: 'rift-sawn-white-oak',
+    group: 'Materials & finishes',
+    name: 'Rift-sawn white oak',
+    prompt:
+      'Fine, nearly parallel lines give a door or drawer front an even grain.',
+    photo: '/studio/discovery/rift-sawn-white-oak.webp',
+    alt: 'Light tan oak with fine diagonal lines across the board',
+    focus: '50% 50%',
+  },
+  {
+    id: 'plain-sawn-white-oak',
+    group: 'Materials & finishes',
+    name: 'Plain-sawn (flat-sawn) white oak',
+    prompt:
+      'Growth rings sweep across the front in wider curves. On a larger door, they can form cathedral-shaped arches.',
+    photo: '/studio/discovery/plain-sawn-white-oak.webp',
+    alt: 'Layered arches in the grain of a plain-sawn white oak panel',
+    focus: '50% 50%',
+  },
+  {
+    id: 'quarter-sawn-white-oak',
+    group: 'Materials & finishes',
+    name: 'Quarter-sawn white oak',
+    prompt:
+      'Pale ribbons called ray flecks cross the straight grain. Look for the little flashes of light across this board.',
+    photo: '/studio/discovery/quarter-sawn-white-oak.webp',
+    alt: 'Quarter-sawn white oak with pale ray flecks crossing the lengthwise grain',
+    focus: '50% 50%',
+  },
+  {
     id: 'painted',
     group: 'Materials & finishes',
     name: 'Painted cabinetry',
     prompt:
       'Consider the color beside your floor and walls, in daylight and under the lights you use at night.',
     photo: '/studio/discovery/painted.webp',
-    alt: 'Green painted cabinets surrounding a kitchen sink',
-    focus: '50% 52%',
+    alt: 'Navy cabinetry with brass details',
+    focus: '50% 50%',
   },
   {
     id: 'reeded',
@@ -86,8 +116,8 @@ export const cabinetryIdeas = [
     prompt:
       'Narrow repeated grooves catch the light. Consider a single bank of drawers or a larger run.',
     photo: '/studio/discovery/reeded.webp',
-    alt: 'Detail study of closely spaced vertical ribs in wood cladding',
-    focus: '50% 55%',
+    alt: 'Rounded fluted wood vanity',
+    focus: '50% 50%',
   },
   {
     id: 'inset',
@@ -96,7 +126,7 @@ export const cabinetryIdeas = [
     prompt:
       'The door sits within its frame. The width of the frame and the fine line around each front shape the elevation.',
     photo: '/studio/discovery/inset.webp',
-    alt: 'A wood cupboard with two paneled doors set into the surrounding frame',
+    alt: 'Green inset doors and drawers',
     focus: '50% 50%',
   },
   {
@@ -106,8 +136,8 @@ export const cabinetryIdeas = [
     prompt:
       'Look at nearby baseboards, door casings, and crown. Which lines should continue across the built-in?',
     photo: '/studio/discovery/framing.webp',
-    alt: 'Projecting cornice above an antique glazed cabinet',
-    focus: '50% 18%',
+    alt: 'Cornice above a painted pantry',
+    focus: '50% 50%',
   },
   {
     id: 'hardware',
@@ -126,8 +156,8 @@ export const cabinetryIdeas = [
     prompt:
       'Leave room for the cook to open a drawer while someone is seated at the island. Where would people gather in your kitchen?',
     photo: '/studio/discovery/island.webp',
-    alt: 'A freestanding kitchen island with four stools beneath pendant lights',
-    focus: '50% 63%',
+    alt: 'Timber island with a black worktop',
+    focus: '50% 50%',
   },
   {
     id: 'pantry',
@@ -136,7 +166,7 @@ export const cabinetryIdeas = [
     prompt:
       'Keep everyday ingredients within reach. Shelf depth determines whether you can see a jar in the second row.',
     photo: '/studio/discovery/pantry.webp',
-    alt: 'Pantry shelves lined with glass jars of grains and dry goods',
+    alt: 'Long galley pantry with dark base cabinets',
     focus: '50% 50%',
   },
   {
@@ -146,8 +176,8 @@ export const cabinetryIdeas = [
     prompt:
       'Give the grinder and coffee maker a home together, with cups overhead and a place to set down a full mug.',
     photo: '/studio/discovery/coffee.webp',
-    alt: 'A coffee machine tucked under wooden display shelves',
-    focus: '45% 55%',
+    alt: 'Built-in espresso counter with glass uppers',
+    focus: '50% 50%',
   },
   {
     id: 'floating',
@@ -156,8 +186,8 @@ export const cabinetryIdeas = [
     prompt:
       'Lifting the cabinet off the floor opens the sightline through a smaller bathroom. Where would you keep towels and everyday supplies?',
     photo: '/studio/discovery/floating.webp',
-    alt: 'A wall-hung vanity with open floor visible beneath it',
-    focus: '50% 62%',
+    alt: 'Wall-hung wood drawers beneath a vessel sink',
+    focus: '50% 50%',
   },
   {
     id: 'furniture-vanity',
@@ -166,8 +196,8 @@ export const cabinetryIdeas = [
     prompt:
       'Legs and a freestanding silhouette give a washstand the proportions of a piece of furniture. Consider how much enclosed storage you need.',
     photo: '/studio/discovery/furniture-vanity.webp',
-    alt: 'A freestanding washstand with slender legs and a vessel basin',
-    focus: '50% 62%',
+    alt: 'Dark paneled washstand raised on legs',
+    focus: '50% 50%',
   },
   {
     id: 'full-overlay',
@@ -176,7 +206,7 @@ export const cabinetryIdeas = [
     prompt:
       'The fronts cover nearly the whole cabinet face. Look for the narrow seams where neighboring doors meet.',
     photo: '/studio/discovery/full-overlay.webp',
-    alt: 'Close-set white paneled cabinet doors and drawer fronts',
+    alt: 'Close-set timber fronts around the oven',
     focus: '50% 50%',
   },
   {
@@ -186,7 +216,7 @@ export const cabinetryIdeas = [
     prompt:
       'Each door overlaps its opening but leaves a band of face frame visible between fronts.',
     photo: '/studio/discovery/partial-overlay.webp',
-    alt: 'Wood kitchen cabinet doors with broad strips of frame visible between them',
+    alt: 'Cream overlay doors with exposed hinges',
     focus: '50% 50%',
   },
   {
@@ -195,8 +225,8 @@ export const cabinetryIdeas = [
     name: 'Face-frame construction',
     prompt:
       'A frame of rails and stiles surrounds the cabinet openings. Here you can trace it around the pair of doors.',
-    photo: '/studio/discovery/inset.webp',
-    alt: 'Wood rails and stiles surrounding two inset cupboard doors',
+    photo: '/studio/discovery/face-frame.webp',
+    alt: 'Rails and stiles around the green fronts',
     focus: '50% 50%',
   },
   {
@@ -206,7 +236,7 @@ export const cabinetryIdeas = [
     prompt:
       'The cabinet sides form the edges of the opening, leaving clear access when the doors swing open.',
     photo: '/studio/discovery/frameless.webp',
-    alt: 'Open base cabinets showing the exposed edges of the cabinet sides',
+    alt: 'Open wall and base cabinets',
     focus: '50% 50%',
   },
   {
@@ -216,7 +246,7 @@ export const cabinetryIdeas = [
     prompt:
       'A flat, unbroken surface lets the finish and the spacing between drawers do the work.',
     photo: '/studio/discovery/slab.webp',
-    alt: 'Flat slab drawer fronts in a kitchen display',
+    alt: 'Flat wood fronts across an island',
     focus: '50% 50%',
   },
   {
@@ -224,8 +254,8 @@ export const cabinetryIdeas = [
     group: 'Details',
     name: 'Paneled fronts',
     prompt: 'A border around a center panel gives each door its own outline.',
-    photo: '/studio/discovery/full-overlay.webp',
-    alt: 'White cabinet doors with a framed center panel',
+    photo: '/studio/discovery/panel.webp',
+    alt: 'Dark paneled bases below glass uppers',
     focus: '50% 50%',
   },
   {
@@ -233,8 +263,8 @@ export const cabinetryIdeas = [
     group: 'Details',
     name: 'Cup pulls',
     prompt: 'Fingers tuck underneath a curved metal cup to open the drawer.',
-    photo: '/studio/discovery/hardware.webp',
-    alt: 'Metal cup pulls on wood drawers',
+    photo: '/studio/discovery/cup-pulls.webp',
+    alt: 'Brass cup pulls on white drawers',
     focus: '50% 50%',
   },
   {
@@ -242,8 +272,8 @@ export const cabinetryIdeas = [
     group: 'Details',
     name: 'Round knobs',
     prompt: 'A single knob leaves more of the door face visible.',
-    photo: '/studio/discovery/inset.webp',
-    alt: 'Two round knobs on wooden cupboard doors',
+    photo: '/studio/discovery/knobs.webp',
+    alt: 'Small copper-colored knobs on white doors',
     focus: '50% 50%',
   },
   {
@@ -253,8 +283,8 @@ export const cabinetryIdeas = [
     prompt:
       'A straight bar gives your fingers room to wrap around the handle. A longer pull can emphasize the width of a drawer.',
     photo: '/studio/discovery/bar-pulls.webp',
-    alt: 'Slim brass bar pulls mounted horizontally on dark paneled drawers',
-    focus: '50% 55%',
+    alt: 'Metal bar pulls in raking sunlight',
+    focus: '50% 50%',
   },
   {
     // Retain the label for earlier saved inquiry links.
@@ -272,8 +302,8 @@ export const cabinetryIdeas = [
     group: 'Details',
     name: 'Clean-lined tops',
     prompt: 'A straight upper edge keeps the cabinet silhouette simple.',
-    photo: '/studio/discovery/appliance-storage.webp',
-    alt: 'Straight-edged tall kitchen cabinetry around fitted ovens',
+    photo: '/studio/discovery/flush-top.webp',
+    alt: 'Straight-edged wood cabinet wall',
     focus: '50% 50%',
   },
 ];
@@ -281,6 +311,7 @@ export const cabinetryIdeas = [
 export const cabinetryCategories = [
   {
     id: 'kitchen-features',
+    photo: '/studio/discovery/cover-kitchen-features.webp',
     name: 'Kitchen features',
     room: 'kitchen',
     prompt:
@@ -289,6 +320,7 @@ export const cabinetryCategories = [
   },
   {
     id: 'vanity-styles',
+    photo: '/studio/discovery/cover-vanity-styles.webp',
     name: 'Vanity styles',
     room: 'vanity',
     prompt: 'Compare how each vanity meets the floor.',
@@ -296,6 +328,7 @@ export const cabinetryCategories = [
   },
   {
     id: 'storage',
+    photo: '/studio/discovery/cover-storage.webp',
     name: 'Storage',
     prompt:
       'Choose what you want to see at a glance and what you want to pull within reach.',
@@ -303,6 +336,7 @@ export const cabinetryCategories = [
   },
   {
     id: 'door-fitting',
+    photo: '/studio/discovery/cover-door-fitting.webp',
     name: 'Door fitting',
     prompt:
       'Look at the space around each door. How much of the cabinet face would you like to see?',
@@ -310,12 +344,14 @@ export const cabinetryCategories = [
   },
   {
     id: 'construction',
+    photo: '/studio/discovery/cover-construction.webp',
     name: 'Cabinet construction',
     prompt: 'Look inside the opening to see how the cabinet is built.',
     options: ['face-frame', 'frameless'],
   },
   {
     id: 'fronts',
+    photo: '/studio/discovery/cover-fronts.webp',
     name: 'Door & drawer fronts',
     prompt:
       'Compare the surface of each front, from a flat plane to a pattern of shadows.',
@@ -323,18 +359,27 @@ export const cabinetryCategories = [
   },
   {
     id: 'finishes',
+    photo: '/studio/discovery/cover-finishes.webp',
     name: 'Materials & finishes',
-    prompt: 'Which surfaces would you like to see in your room?',
-    options: ['white-oak', 'painted'],
+    prompt:
+      'Compare three cuts of white oak from our shop, or explore painted cabinetry. Choose any finishes you like.',
+    options: [
+      'rift-sawn-white-oak',
+      'plain-sawn-white-oak',
+      'quarter-sawn-white-oak',
+      'painted',
+    ],
   },
   {
     id: 'trim',
+    photo: '/studio/discovery/cover-trim.webp',
     name: 'Architectural trim',
     prompt: 'How should the top of the cabinetry meet the room?',
     options: ['framing', 'flush-top'],
   },
   {
     id: 'hardware',
+    photo: '/studio/discovery/cover-hardware.webp',
     name: 'Cabinet hardware',
     prompt:
       'Compare the shapes and finishes of the handles you’ll reach for every day.',
