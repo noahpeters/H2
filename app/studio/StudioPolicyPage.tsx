@@ -1,12 +1,15 @@
+import {Link} from 'react-router';
 import {StudioFooter} from './StudioFooter';
 import {StudioHeader} from './StudioHeader';
 
 export function StudioPolicyPage({
   title,
   body,
+  relatedPolicy,
 }: {
   title: string;
   body?: string | null;
+  relatedPolicy?: {title: string; to: string};
 }) {
   return (
     <main className="studio-page studio-policy-page">
@@ -25,6 +28,11 @@ export function StudioPolicyPage({
             className="studio-policy-body"
             dangerouslySetInnerHTML={{__html: body}}
           />
+        ) : null}
+        {relatedPolicy ? (
+          <nav className="studio-policy-body" aria-label="Related policy">
+            <Link to={relatedPolicy.to}>{relatedPolicy.title}</Link>
+          </nav>
         ) : null}
       </article>
       <StudioFooter />

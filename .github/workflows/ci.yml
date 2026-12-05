@@ -18,3 +18,7 @@ jobs:
           cache: npm
       - run: npm ci
       - run: npm run verify
+      - name: Check policy pages in desktop and mobile Chrome
+        run: npm run test:policy-preview
+        env:
+          CHROME_BIN: /usr/bin/google-chrome
