@@ -1,3 +1,4 @@
+import {cosmeticStandardsBody, cosmeticStandardsTitle} from '~/studio/cosmeticStandards';
 import {useLoaderData} from 'react-router';
 import type {Route} from './+types/pages.$handle';
 import {redirectIfHandleIsLocalized} from '~/lib/redirect';
@@ -16,7 +17,7 @@ const STUDIO_POLICY_HANDLES = new Set([
 ]);
 
 export const meta: Route.MetaFunction = ({data}) => {
-  return [{title: `from trees | ${data?.page.title ?? ''}`}];
+  return [{title: `from trees | ${data?.pageTitle ?? ''}`}];
 };
 
 export async function loader(args: Route.LoaderArgs) {
@@ -54,7 +55,10 @@ async function loadCriticalData({context, request, params}: Route.LoaderArgs) {
   redirectIfHandleIsLocalized(request, {handle: params.handle, data: page});
 
   return {
-    page,
+    pageTitle: page.title,
+    page: page.handle === 'our-cosmetic-standards'
+      ? {...page, title: cosmeticStandardsTitle, body: cosmeticStandardsBody}
+      : page,
   };
 }
 
