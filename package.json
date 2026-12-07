@@ -15,7 +15,8 @@
     "prepare": "node scripts/install-git-hooks.mjs",
     "test:hooks": "node --test scripts/check-git-hooks.mjs",
     "verify:push": "npm run lint && npm run test:hooks && npm test -- --run",
-    "verify": "npm run lint && npm run typecheck && npm run test:hooks && npm test -- --run && npm run build"
+    "verify": "npm run lint && npm run typecheck && npm run test:hooks && npm test -- --run && npm run build",
+    "test:policy-preview": "node scripts/check-policy-preview.mjs"
   },
   "prettier": "@shopify/prettier-config",
   "dependencies": {
@@ -70,6 +71,8 @@
     "eslint-plugin-react-hooks": "^5.1.0",
     "globals": "^15.14.0",
     "jsdom": "^27.4.0",
+    "miniflare": "3.20250310.1",
+    "playwright-core": "1.62.1",
     "prettier": "^3.7.4",
     "typescript": "^5.9.2",
     "vite": "^6.2.4",

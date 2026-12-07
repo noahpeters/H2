@@ -11,3 +11,4 @@
 - Never push directly to `main`, merge a pull request, or deploy from a Metis coding task. Pull-request merges are human-only, and production deployment must run through GitHub Actions after merge.
 - Run `npm run verify` to completion before proposing or pushing a change. Check the final exit status; never infer success from partial logs or chain required checks with `;`.
 - Do not bypass the pre-push hook. A local failure must be resolved before pushing; CI `Full validation` must pass before merge.
+- GitHub's Full validation runs the built storefront in desktop and mobile Chrome for policy changes. To repeat locally after building, run `npm run test:policy-preview` with `CHROME_BIN` pointing to Chrome. When local browser launch is unavailable, submit the locally verified implementation and use this required review check for browser evidence. Record live publication checks after the approved deployment.

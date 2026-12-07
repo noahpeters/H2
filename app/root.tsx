@@ -342,6 +342,7 @@ function isStudioOwnedPath(pathname: string) {
     pathname.startsWith('/policies/') ||
     pathname === '/pages/data-sharing-opt-out' ||
     pathname === '/pages/our-cosmetic-standards' ||
+    pathname === '/pages/10-year-limited-cabinetry-warranty' ||
     pathname === '/pages/returns-refunds' ||
     pathname === '/pages/delivery-pickup'
   );
