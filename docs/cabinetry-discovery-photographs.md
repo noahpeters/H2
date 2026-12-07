@@ -1,28 +1,44 @@
 # Cabinetry discovery photographs
 
-These reference photographs illustrate cabinetry ideas. All Pexels images below are used under the [Pexels License](https://www.pexels.com/license/). Local copies are resized and encoded as WebP.
+The picker captions identify the approved crops.
 
-| Idea | Photographer and source | License |
+| Placement | Photograph | License |
 | --- | --- | --- |
-| kitchen | [Lisa Anna](https://www.pexels.com/photo/kitchen-interior-with-oak-wood-furniture-19878503/) | Pexels License |
-| vanity | [Max Vakhtbovych](https://www.pexels.com/photo/bathroom-interior-with-sink-on-counter-near-mirror-and-bath-6782431/) | Pexels License |
-| built-ins | [Alexander F Ungerer](https://www.pexels.com/photo/elegant-living-room-with-modern-interior-design-31391049/) | Pexels License |
-| open-shelves | [Karolina K](https://www.pexels.com/photo/modern-kitchen-with-wooden-cabinets-and-open-shelves-30580639/) | Pexels License |
-| drawers | [Hakim Santoso](https://www.pexels.com/photo/gray-utensils-organizer-inside-the-kitchen-drawer-9646744/) | Pexels License |
-| appliance-storage | [Max Vakhtbovych](https://www.pexels.com/photo/close-up-of-built-in-ovens-in-a-contemporary-kitchen-8082207/) | Pexels License |
-| white-oak | [Jenelle van Heerden, Oak Veneer 05](https://polyhaven.com/a/oak_veneer_05) | [CC0](https://polyhaven.com/license) |
-| painted | [Max Vakhtbovych](https://www.pexels.com/photo/sink-and-closets-in-kitchen-7746072/) | Pexels License |
-| reeded | [Adrien Olichon](https://www.pexels.com/photo/close-up-of-building-wooden-wall-14975208/) | Pexels License |
-| inset | [Ksenia Chernaya](https://www.pexels.com/photo/photo-of-a-wooden-cabinet-11112749/) | Pexels License |
-| framing | [Marina Zvada](https://www.pexels.com/photo/antique-wooden-cabinet-with-stained-glass-panels-30467026/) | Pexels License |
-| hardware | [Erik Mclean](https://www.pexels.com/photo/cozy-wooden-cabinet-with-thin-drawers-and-creative-handles-4140914/) | Pexels License |
-| island | [Stephen Leonardi](https://www.pexels.com/photo/modern-kitchen-interior-with-island-and-pendant-lights-34622753/) | Pexels License |
-| pantry | [Polina Tankilevitch](https://www.pexels.com/photo/glass-jars-on-wooden-shelf-3735147/) | Pexels License |
-| coffee | [Amar Preciado](https://www.pexels.com/photo/a-coffee-machine-is-on-a-counter-in-a-kitchen-28097273/) | Pexels License |
-| floating | [Christian Cortsen](https://www.pexels.com/photo/bathroom-27460891/) | Pexels License |
-| furniture-vanity | [Beyzanur K.](https://www.pexels.com/photo/vintage-bathroom-in-house-21628880/) | Pexels License |
-| full-overlay | [Tomwsulcer](https://commons.wikimedia.org/wiki/File:Kitchen_cabinets_drawers_installed.jpg) | Public domain |
-| partial-overlay | [Peter Vang](https://www.pexels.com/photo/cozy-traditional-kitchen-with-wooden-cabinets-35505446/) | Pexels License |
-| slab | [Tomwsulcer](https://commons.wikimedia.org/wiki/File:Kitchen_design_at_a_store_in_NJ_6.jpg) | CC0 |
-| frameless | [Kotivalo](https://commons.wikimedia.org/wiki/File:Integrated_kitchen_with_lower_cabinets_open.jpg) | [CC BY-SA 3.0](https://creativecommons.org/licenses/by-sa/3.0/) |
-| hinges | [Dvortygirl](https://commons.wikimedia.org/wiki/File:Euro_hinge_1.jpg) | [CC BY-SA 3.0](https://creativecommons.org/licenses/by-sa/3.0/) |
+| Room photos / Kitchen & pantry | [Warm timber wall and island](https://unsplash.com/photos/modern-kitchen-with-wood-cabinets-cIKLvLXkN6Y) Clay Banks | [Unsplash License](https://unsplash.com/license) |
+| Room photos / Bathroom vanity | [Oak double vanity beside a soaking tub](https://unsplash.com/photos/modern-bathroom-with-freestanding-tub-and-double-vanity-p9A8tpM93Hk) GoodLifeConstruction | [Unsplash License](https://unsplash.com/license) |
+| Room photos / Living room built-ins | [White shelves around a dining nook](https://www.pexels.com/photo/5998034/)  | [Pexels License](https://www.pexels.com/license/) |
+| Kitchen features / Category cover | [White range wall with integrated storage](https://unsplash.com/photos/a-kitchen-with-white-cabinets-and-marble-counter-tops-UTsUqb_jPKc) Zac Gudakov | [Unsplash License](https://unsplash.com/license) |
+| Kitchen features / Kitchen islands | [Timber island with a black worktop](https://unsplash.com/photos/a-large-open-kitchen-with-a-center-island-LR1C7QZRWJo) Alex Tyson | [Unsplash License](https://unsplash.com/license) |
+| Kitchen features / Pantries | [Long galley pantry with dark base cabinets](https://unsplash.com/photos/long-modern-pantry-with-black-cabinets-and-light-countertops-cf3-Z2mPoNM) Salvo Media LLC | [Unsplash License](https://unsplash.com/license) |
+| Kitchen features / Coffee stations | [Built-in espresso counter with glass uppers](https://unsplash.com/photos/a-kitchen-with-white-cabinets-and-wood-floors-Z8GlHfdn118) Zac Gudakov | [Unsplash License](https://unsplash.com/license) |
+| Kitchen features / Appliance storage | [Green cabinet tower around an oven](https://unsplash.com/photos/white-ceramic-mug-on-white-ceramic-saucer-on-white-wooden-cabinet-Ot2iTXgC6fY) Kam Idris | [Unsplash License](https://unsplash.com/license) |
+| Vanity styles / Category cover | [Green painted double vanity](https://unsplash.com/photos/a-modern-bathroom-vanity-with-two-sinks-and-mirrors-ZGUtbYmOGZE) Clay Banks | [Unsplash License](https://unsplash.com/license) |
+| Vanity styles / Floating vanities | [Wall-hung wood drawers beneath a vessel sink](https://unsplash.com/photos/brown-and-white-ceramic-sink-RHWuab14NPQ) Sanibell BV | [Unsplash License](https://unsplash.com/license) |
+| Vanity styles / Furniture-style vanities | [Dark paneled washstand raised on legs](https://unsplash.com/photos/a-bathroom-with-a-sink-and-a-mirror-ZJghebNZhDk) Clay Banks | [Unsplash License](https://unsplash.com/license) |
+| Storage / Category cover | [Tall pantry storage from floor to ceiling](https://unsplash.com/photos/modern-kitchen-pantry-with-organized-shelves-and-appliances-_1tT95nCC3w) Caroline Badran | [Unsplash License](https://unsplash.com/license) |
+| Storage / Open shelving | [Thick timber shelves with handmade ceramics](https://unsplash.com/photos/a-shelf-filled-with-white-dishes-and-cups-FGsop9XzVcc) mk. s | [Unsplash License](https://unsplash.com/license) |
+| Storage / Drawer storage | [Wooden cutlery insert in a deep drawer](https://unsplash.com/photos/a-drawer-with-utensils-and-spoons-in-it-wT9AAp8RCjA) Orgalux | [Unsplash License](https://unsplash.com/license) |
+| Door fitting / Category cover | [Exposed painted frame around overlay doors](https://unsplash.com/photos/a-kitchen-with-a-bowl-of-fruit-on-the-counter-imkg5_38OIk) Clay Banks | [Unsplash License](https://unsplash.com/license) |
+| Door fitting / Inset doors | [Green inset doors and drawers](https://unsplash.com/photos/a-modern-bathroom-vanity-with-two-sinks-and-mirrors-ZGUtbYmOGZE) Clay Banks | [Unsplash License](https://unsplash.com/license) |
+| Door fitting / Full overlay | [Close-set timber fronts around the oven](https://unsplash.com/photos/a-kitchen-with-wooden-cabinets-and-black-appliances-X2Pp0TJYgTM) Lisa Anna | [Unsplash License](https://unsplash.com/license) |
+| Door fitting / Partial overlay | [Cream overlay doors with exposed hinges](https://unsplash.com/photos/a-kitchen-with-a-bowl-of-fruit-on-the-counter-imkg5_38OIk) Clay Banks | [Unsplash License](https://unsplash.com/license) |
+| Cabinet construction / Category cover | [Wood drawers inside the cabinet opening](https://unsplash.com/photos/a-kitchen-with-a-counter-sink-oven-and-microwave-MT_Q5a3G7MM) Alex Tyson | [Unsplash License](https://unsplash.com/license) |
+| Cabinet construction / Face-frame construction | [Rails and stiles around the green fronts](https://unsplash.com/photos/a-modern-bathroom-vanity-with-two-sinks-and-mirrors-ZGUtbYmOGZE) Clay Banks | [Unsplash License](https://unsplash.com/license) |
+| Cabinet construction / Frameless construction | [Open wall and base cabinets](https://commons.wikimedia.org/wiki/File:White_kitchen_with_cabinet_doors_and_drawers_opened_or_removed_so_that_real-life_stuff_can_be_seen_in_cabinets.jpg) Kotivalo | [CC BY-SA 3.0](https://creativecommons.org/licenses/by-sa/3.0) |
+| Door & drawer fronts / Category cover | [Paneled uppers above a dark wood island](https://unsplash.com/photos/a-kitchen-with-a-marble-counter-top-and-wooden-cabinets-fio8T7t4AY8) ASR Design Studio | [Unsplash License](https://unsplash.com/license) |
+| Door & drawer fronts / Slab fronts | [Flat wood fronts across an island](https://unsplash.com/photos/a-kitchen-with-stools-and-a-counter-8fd0resdtBk) Brad Chapman | [Unsplash License](https://unsplash.com/license) |
+| Door & drawer fronts / Paneled fronts | [Dark paneled bases below glass uppers](https://unsplash.com/photos/white-wooden-framed-glass-window-eEkAqh5L4h0) Point3D Commercial Imaging Ltd. | [Unsplash License](https://unsplash.com/license) |
+| Door & drawer fronts / Reeded fronts | [Rounded fluted wood vanity](https://unsplash.com/photos/a-bathroom-with-a-sink-and-a-mirror-JwbcapNDF2o) Royale Stones Ireland | [Unsplash License](https://unsplash.com/license) |
+| Materials & finishes / Category cover | [Wood grain above pale lower cabinets](https://unsplash.com/photos/a-kitchen-with-a-stove-top-oven-next-to-a-refrigerator-fkHAHmkMpuA) Le Quan | [Unsplash License](https://unsplash.com/license) |
+| Materials & finishes / Painted cabinetry | [Navy cabinetry with brass details](https://unsplash.com/photos/a-kitchen-with-blue-cabinets-and-white-walls-SO91oTnXD9g) Lisa Anna | [Unsplash License](https://unsplash.com/license) |
+| Architectural trim / Category cover | [Stepped white crown at the cabinet top](https://unsplash.com/photos/white-ceiling-with-white-ceiling-k4Cc8ORw8_w) Kelsey Weinkauf | [Unsplash License](https://unsplash.com/license) |
+| Architectural trim / Crown moulding | [Cornice above a painted pantry](https://unsplash.com/photos/white-kitchen-cabinets-with-silver-handles-52z_iJqz1x0) Matt Adams | [Unsplash License](https://unsplash.com/license) |
+| Architectural trim / Clean-lined tops | [Straight-edged wood cabinet wall](https://unsplash.com/photos/a-kitchen-with-a-stove-top-oven-and-a-sink-9b7wGJQaScw) Lotus Design N Print | [Unsplash License](https://unsplash.com/license) |
+| Cabinet hardware / Category cover | [Metal cup pulls on wood drawers](https://www.pexels.com/photo/cozy-wooden-cabinet-with-thin-drawers-and-creative-handles-4140914/) Erik Mclean | [Pexels License](https://www.pexels.com/license/) |
+| Cabinet hardware / Cup pulls | [Brass cup pulls on white drawers](https://unsplash.com/photos/a-kitchen-with-white-cabinets-and-wood-floors-Z8GlHfdn118) Zac Gudakov | [Unsplash License](https://unsplash.com/license) |
+| Cabinet hardware / Round knobs | [Small copper-colored knobs on white doors](https://unsplash.com/photos/green-potted-plant-on-white-wooden-cabinet-fZgRaKT0giA) Cameron Smith | [Unsplash License](https://unsplash.com/license) |
+| Cabinet hardware / Bar pulls | [Metal bar pulls in raking sunlight](https://unsplash.com/photos/wooden-drawers-with-metal-handles-and-strong-shadows-ZaO7jxVKwk0) Yves Cedric Schulze | [Unsplash License](https://unsplash.com/license) |
+
+## White oak grain samples
+
+From Trees supplied one color photograph for the three material cards. In the original, the left board is rift-sawn, the center panel is plain-sawn, and the right board is quarter-sawn. Each crop isolates the corresponding sample and preserves the original color.
