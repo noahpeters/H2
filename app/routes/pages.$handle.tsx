@@ -4,6 +4,7 @@ import type {Route} from './+types/pages.$handle';
 import {redirectIfHandleIsLocalized} from '~/lib/redirect';
 import studioStyles from '~/styles/studio.css?url';
 import {StudioPolicyPage} from '~/studio/StudioPolicyPage';
+import {cabinetryWarrantyPath} from '~/content/cabinetryWarranty';
 
 export const links: Route.LinksFunction = () => [
   {rel: 'stylesheet', href: studioStyles},
@@ -75,7 +76,20 @@ export default function Page() {
   const {page} = useLoaderData<typeof loader>();
 
   if (STUDIO_POLICY_HANDLES.has(page.handle)) {
-    return <StudioPolicyPage title={page.title} body={page.body} />;
+    return (
+      <StudioPolicyPage
+        title={page.title}
+        body={page.body}
+        relatedPolicy={
+          page.handle === 'our-cosmetic-standards'
+            ? {
+                title: '10-Year Limited Cabinetry Warranty',
+                to: cabinetryWarrantyPath,
+              }
+            : undefined
+        }
+      />
+    );
   }
 
   return (
