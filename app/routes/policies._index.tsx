@@ -53,6 +53,10 @@ export default function Policies() {
           {[
             ['Your Privacy Choices', '/pages/data-sharing-opt-out'],
             ['Cosmetic Standards', '/pages/our-cosmetic-standards'],
+            [
+              '10-Year Limited Cabinetry Warranty',
+              '/pages/10-year-limited-cabinetry-warranty',
+            ],
             ['Cancellation', '/pages/returns-refunds'],
             ['Shipping', '/pages/delivery-pickup'],
             ['Contact', '/policies/contact-information'],

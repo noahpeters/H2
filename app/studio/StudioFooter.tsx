@@ -18,6 +18,11 @@ const fallbackPolicies = [
     url: '/pages/our-cosmetic-standards',
   },
   {id: 'cancellation', title: 'Cancellation', url: '/pages/returns-refunds'},
+  {
+    id: 'cabinetry-warranty',
+    title: '10-Year Limited Cabinetry Warranty',
+    url: '/pages/10-year-limited-cabinetry-warranty',
+  },
   {id: 'shipping', title: 'Shipping', url: '/pages/delivery-pickup'},
   {id: 'contact', title: 'Contact', url: '/policies/contact-information'},
 ];
@@ -37,7 +42,17 @@ function policyLinks(footer: FooterQuery | null) {
       return [];
     }
   });
-  return policies.length ? policies : fallbackPolicies;
+  if (!policies.length) return fallbackPolicies;
+  // Keep these companion policies discoverable even before Shopify's menu is updated.
+  const companions = fallbackPolicies.filter(
+    (item) => ['cosmetic', 'cabinetry-warranty'].includes(item.id),
+  );
+  return [
+    ...policies,
+    ...companions.filter(
+      (item) => !policies.some((policy) => policy.url === item.url),
+    ),
+  ];
 }
 
 function PolicyMenu({footer}: {footer: FooterQuery | null}) {
