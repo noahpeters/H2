@@ -1,3 +1,5 @@
+import {isSolicitation} from '~/lib/intake/solicitation.server';
+import {logRejection} from '~/lib/intake/rejection.server';
 import {parseMetaAttribution} from '~/lib/intake/metaAttribution';
 import {Link, useActionData, useLoaderData} from 'react-router';
 import type {Route} from './+types/contact';
@@ -165,6 +167,38 @@ export async function action({
       ok: false,
       fieldErrors: {turnstile: 'Verification failed. Please try again.'},
     };
+  }
+  if (isSolicitation(message)) {
+    const log = logRejection(
+      env,
+      request,
+      {
+        id: submissionId,
+        at: Date.now(),
+        path: url.pathname,
+        notice: 'cease-v1',
+        name,
+        email,
+        phone,
+        message,
+        projectType,
+        location,
+        budget,
+        timeline,
+        ip:
+          request.headers.get('oxygen-buyer-ip') ||
+          request.headers.get('CF-Connecting-IP'),
+        domains: Array.from(
+          new Set(message.match(/\b(?:[a-z0-9-]+\.)+[a-z]{2,}\b/gi) ?? []),
+        ).slice(0, 10),
+      },
+      parseMetaAttribution(value('metaAttribution')),
+      new URLSearchParams(value('sourceQuery')).get('utm_source') ||
+        url.searchParams.get('utm_source'),
+    );
+    if (context.waitUntil) context.waitUntil(log);
+    else await log;
+    return {ok: false, fieldErrors: {}, formError: 'cease-v1'};
   }
   try {
     const source =

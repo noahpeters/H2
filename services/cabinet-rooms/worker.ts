@@ -1,3 +1,4 @@
+import {drainRejections, enqueueRejection} from './rejections';
 import {recordAcquisition} from './acquisition';
 import {drainAcquisition} from './acquisitionDelivery';
 import {acquisitionReport} from './acquisitionReport';
@@ -89,6 +90,9 @@ async function projectEstimate(
 export default {
   async scheduled(_event: unknown, env: Env) {
     await Promise.all([
+      drainRejections(env).catch(() =>
+        console.error('rejection_delivery_failed'),
+      ),
       drainAcquisition(env).catch((error: unknown) => {
         // Raw events and their delivery rows remain in D1 for the next cron.
         console.error(
@@ -165,6 +169,11 @@ export default {
     if (slug && !SLUG.test(slug))
       return jsonResponse({error: 'Invalid room link'}, 400);
     try {
+      if (
+        path === '/intake' &&
+        request.headers.get('X-Inquiry-Rejected') === 'cease-v1'
+      )
+        return await enqueueRejection(request, env, ctx);
       if (path === '/intake') return await intake(request, env, ctx);
       if (new URL(request.url).pathname === '/custom-cabinets') {
         const admin =

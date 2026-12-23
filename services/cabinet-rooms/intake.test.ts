@@ -757,3 +757,48 @@ it('separates arrivals, preserves campaign touches and correlates a real accepte
     'Max-Age=0',
   );
 });
+
+it('holds rejected forms outside intake until FTOPS acknowledges them', async () => {
+  const {db, env, status} = setup();
+  db.exec(
+    readFileSync(
+      new URL('./migrations/0014_rejection_outbox.sql', import.meta.url),
+      'utf8',
+    ),
+  );
+  const record = {
+    notice: 'cease-v1',
+    id: sample.submissionId,
+    message: 'We do MCA buyouts.',
+  };
+  const deliver = vi
+    .fn()
+    .mockResolvedValueOnce(new Response(null, {status: 503}))
+    .mockResolvedValueOnce(Response.json({logged: record.id}));
+  env.FTOPS_INQUIRIES.fetch = deliver;
+  const response = await worker.fetch(
+    new Request('https://rooms.test/intake', {
+      method: 'POST',
+      headers: {
+        authorization: 'Bearer test',
+        'X-Inquiry-Rejected': 'cease-v1',
+        'Content-Type': 'application/json',
+      },
+      body: JSON.stringify(record),
+    }),
+    env as any,
+  );
+  expect(response.status).toBe(202);
+  const {drainRejections} = await import('./rejections');
+  await drainRejections(env as any);
+  expect(db.prepare('SELECT id FROM rejection_outbox').get()).toMatchObject({
+    id: record.id,
+  });
+  db.exec('UPDATE rejection_outbox SET due=0');
+  await drainRejections(env as any);
+  expect(deliver.mock.calls[1][0].url).toBe(
+    'https://ftops.internal/rejected-inquiry',
+  );
+  expect(db.prepare('SELECT id FROM rejection_outbox').all()).toEqual([]);
+  expect(status()).toEqual([]);
+});

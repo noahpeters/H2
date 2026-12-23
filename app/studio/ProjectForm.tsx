@@ -50,6 +50,30 @@ export function ProjectForm({
     );
   const currentFieldErrors = response?.fieldErrors ?? fieldErrors;
   const currentFormError = response?.formError ?? formError;
+  if (currentFormError === 'cease-v1')
+    return (
+      <section role="alert" className="project-form">
+        <h2>Cease and desist</h2>
+        <p>
+          Your submission was rejected as an unsolicited commercial
+          solicitation.
+        </p>
+        <p>
+          From Trees LLC demands that you, your organization, and anyone acting
+          on your behalf immediately stop contacting From Trees LLC and its
+          personnel by email, phone, text, website forms, social media, or any
+          other channel.
+        </p>
+        <p>
+          Remove our contact information from all marketing and prospecting
+          lists. Keep only what you need to prevent future contact.
+        </p>
+        <p>
+          We may document and report further solicitations to the appropriate
+          authorities. No response is requested.
+        </p>
+      </section>
+    );
   const error = (field: string) =>
     currentFieldErrors[field] ? (
       <span className="field-error" role="alert">
@@ -148,17 +172,18 @@ export function ProjectForm({
             <option>Bathroom vanity</option>
             <option>Built-ins or storage</option>
             <option>Other cabinetry</option>
+            <option>Trade partnership</option>
             <option>Something else</option>
           </select>
           {error('projectType')}
         </label>
         <label>
-          Project location
+          Project or business location
           <input
             name="location"
             {...field('location')}
             autoComplete="postal-code"
-            placeholder="City or ZIP code"
+            placeholder="Project or business city or ZIP code"
             required
           />
           {error('location')}
@@ -183,7 +208,7 @@ export function ProjectForm({
           />
         </label>
         <label className="form-wide">
-          Tell us about your project
+          Tell us about your project or partnership
           <textarea
             maxLength={10000}
             name="message"
@@ -223,6 +248,10 @@ export function ProjectForm({
         />
         {error('turnstile')}
       </div>
+      <p>
+        <strong>Project inquiries and trade partnerships are welcome.</strong>{' '}
+        We prohibit, reject, and log unsolicited sales and marketing pitches.
+      </p>
       <button type="submit" disabled={busy}>
         <span>{busy ? 'Sending…' : 'Send project details'}</span>
         <span aria-hidden="true">→</span>
