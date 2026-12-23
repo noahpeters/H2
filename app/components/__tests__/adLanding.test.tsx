@@ -119,6 +119,63 @@ function args(overrides: Record<string, string> = {}) {
   } as unknown as Parameters<typeof action>[0];
 }
 describe('submission receipt', () => {
+  it.each([
+    'We do MCA buyouts, where we buy out your merchant cash advances.',
+    'We can lower your payments on a MERCHANT CASH ADVANCE.',
+    'Quick note for From Trees. https://www.buyoutmca.com',
+    'We offer lead-generation services for cabinet shops.',
+    'We provide S\u200bEO services for your website.',
+  ])(
+    'rejects a solicitation before intake or tracking: %s',
+    async (message) => {
+      const post = vi
+        .fn()
+        .mockResolvedValueOnce(Response.json({success: true}))
+        .mockResolvedValueOnce(Response.json({queued: submissionId}));
+      vi.stubGlobal('fetch', post);
+      const input = args({
+        message,
+        marketingConsent: 'granted',
+        projectType: 'Trade partnership',
+        metaAttribution: JSON.stringify({
+          fbclid: 'adClick',
+          fbclidCapturedAt: '2026-12-20T01:00:00Z',
+        }),
+      });
+      expect(await contactAction(input)).toMatchObject({
+        ok: false,
+        formError: 'cease-v1',
+      });
+      expect(post).toHaveBeenCalledTimes(2);
+      expect(post.mock.calls[1][1].headers['X-Inquiry-Rejected']).toBe(
+        'cease-v1',
+      );
+      expect(JSON.parse(post.mock.calls[1][1].body)).toMatchObject({
+        message,
+        meta: {fbc: expect.stringMatching(/adClick$/)},
+      });
+      expect(send).not.toHaveBeenCalled();
+      expect(input.context.session.set).not.toHaveBeenCalled();
+    },
+  );
+
+  it.each([
+    'I am an interior designer hoping to begin a relationship for future projects.',
+    'We specialize in digital marketing and need a cabinet shop for our office.',
+    'We are architects seeking a millwork partner for clients in Riverside.',
+    'Do you offer financing? We are comparing business loans for our remodel.',
+    'Our web design office needs built-ins. I can provide photos. See https://example.org/photos.',
+    'Can you build a display for our digital marketing team?',
+  ])('accepts a customer project: %s', async (message) => {
+    vi.stubGlobal(
+      'fetch',
+      vi.fn().mockResolvedValue(new Response('{"success":true}')),
+    );
+    send.mockResolvedValue(undefined);
+    expect(await contactAction(args({message}))).toMatchObject({ok: true});
+    expect(send).toHaveBeenCalledOnce();
+  });
+
   it('makes a successful standard contact submission available to global Lead tracking', async () => {
     vi.stubGlobal(
       'fetch',
