@@ -812,7 +812,7 @@ it('holds rejected forms outside intake until FTOPS acknowledges them', async ()
 });
 
 const loanPitch =
-  'Hey - I saw you borrowed from FUNDING METRICS (LENDINI). Because of that, I have you pre-qualified for AMAZING 10-15% APR offers - visit now to get it: https://zogbyassociates.com/w/from-trees.com';
+  'Based on your borrowing history, we have you pre-qualified for a 7–9% APR offer. Apply today at https://example.invalid/offer';
 
 function submitForScreening(message: string) {
   const form = new FormData();
@@ -845,7 +845,7 @@ function submitForScreening(message: string) {
   return {pending, session};
 }
 
-it('waits for Workers AI and isolates the Funding Metrics APR pitch before acceptance', async () => {
+it('waits for Workers AI and isolates an unsolicited APR pitch before acceptance', async () => {
   const {db, env, events, ownerEmails, intakes} = setup();
   db.exec(
     readFileSync(
@@ -967,7 +967,7 @@ it('requires the service token before invoking AI', async () => {
 });
 
 it.each(['uncertain', 'outage'])(
-  'still blocks the reported loan pitch during model %s',
+  'still blocks the loan pitch during model %s',
   async (mode) => {
     const {db, env} = setup();
     db.exec(
