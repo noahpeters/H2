@@ -41,12 +41,9 @@ export function isSolicitation(message: string): boolean {
   );
 }
 
-// Never treat a failed request or an unrecognized result as a model decision.
-export async function screenMessage(
-  message: string,
-  env: {CABINET_ROOMS_URL?: string; CABINET_ROOMS_TOKEN?: string},
-) {
-  if (isSolicitation(message)) return 'rules';
+type ScreeningEnv = {CABINET_ROOMS_URL?: string; CABINET_ROOMS_TOKEN?: string};
+
+async function requestIntent(message: string, env: ScreeningEnv) {
   if (!env.CABINET_ROOMS_URL || !env.CABINET_ROOMS_TOKEN)
     throw Error('screening_not_configured');
   const response = await fetch(
@@ -64,9 +61,30 @@ export async function screenMessage(
   );
   if (!response.ok) throw Error('screening_unavailable');
   const {intent} = (await response.json()) as {intent?: unknown};
-  if (intent === 'solicitation') return 'workers-ai';
-  if (intent !== 'customer' && intent !== 'trade' && intent !== 'uncertain')
-    throw Error('invalid_screening_result');
+  if (
+    intent === 'solicitation' ||
+    intent === 'customer' ||
+    intent === 'trade' ||
+    intent === 'uncertain'
+  )
+    return intent;
+  throw Error('invalid_screening_result');
+}
+
+export async function screenMessage(
+  message: string,
+  env: ScreeningEnv,
+  submissionId: string,
+) {
+  if (isSolicitation(message)) return 'rules';
+  // A classifier failure must never prevent a customer from reaching intake.
+  // Keep local checks active even when there is no model verdict.
+  try {
+    if ((await requestIntent(message, env)) === 'solicitation')
+      return 'workers-ai';
+  } catch {
+    console.error('inquiry_screening_failed', {submissionId});
+  }
   // A lender targeting the recipient with a rate and application link is
   // distinct from a customer discussing their own pre-approval.
   const pitch = message.normalize('NFKC').replace(/[\s\p{Pd}]+/gu, ' ');

@@ -918,23 +918,38 @@ it.each([
   },
 );
 
-it.each(['outage', 'invalid'])(
-  'does not accept or accuse on a classifier %s',
+it.each(['outage', 'invalid', 'timeout', 'malformed'])(
+  'preserves a real inquiry on classifier %s',
   async (mode) => {
-    const {db, env} = setup();
+    const {db, env, fetcher} = setup();
+    const log = vi.spyOn(console, 'error').mockImplementation(() => {});
     if (mode === 'outage')
       env.AI.run.mockRejectedValueOnce(new Error('unavailable'));
-    else
+    else if (mode === 'invalid')
       env.AI.run.mockResolvedValueOnce({
         answers: {intent: {choice: 'unknown', confidence: 1}},
       });
-    const {pending, session} = submitForScreening(loanPitch);
-    expect(await pending).toMatchObject({
-      ok: false,
-      formError: expect.stringContaining('try again'),
+    else {
+      const normal = fetcher.getMockImplementation()!;
+      fetcher.mockImplementation(async (url, init) => {
+        if (String(url) !== 'https://rooms.test/screen-inquiry')
+          return normal(url, init);
+        if (mode === 'timeout')
+          throw new DOMException('Timed out', 'TimeoutError');
+        return Response.json({intent: 'unrecognized'});
+      });
+    }
+    const message =
+      'I am a designer looking for a millwork partner in Riverside.';
+    const {pending, session} = submitForScreening(message);
+    expect(await pending).toMatchObject({ok: true});
+    expect(log).toHaveBeenCalledWith('inquiry_screening_failed', {
+      submissionId: sample.submissionId,
     });
-    expect(session.set).not.toHaveBeenCalled();
-    expect(db.prepare('SELECT id FROM intake_events').all()).toEqual([]);
+    expect(session.set).toHaveBeenCalledOnce();
+    const rows = db.prepare('SELECT payload FROM intake_events').all();
+    expect(rows).toHaveLength(1);
+    expect(JSON.parse(String(rows[0].payload))).toMatchObject({message});
   },
 );
 
@@ -951,25 +966,33 @@ it('requires the service token before invoking AI', async () => {
   expect(env.AI.run).not.toHaveBeenCalled();
 });
 
-it('still blocks the reported loan pitch if the model misses it', async () => {
-  const {db, env} = setup();
-  db.exec(
-    readFileSync(
-      new URL('./migrations/0014_rejection_outbox.sql', import.meta.url),
-      'utf8',
-    ),
-  );
-  env.AI.run.mockResolvedValueOnce({
-    answers: {intent: {choice: 'uncertain', confidence: 0.56}},
-  });
-  const {pending, session} = submitForScreening(loanPitch);
-  expect(await pending).toMatchObject({ok: false, formError: 'cease-v1'});
-  expect(env.AI.run).toHaveBeenCalledOnce();
-  expect(session.set).not.toHaveBeenCalled();
-  expect(db.prepare('SELECT id FROM intake_events').all()).toEqual([]);
-  expect(
-    JSON.parse(
-      String(db.prepare('SELECT payload FROM rejection_outbox').get()?.payload),
-    ),
-  ).toMatchObject({detectedBy: 'rules'});
-});
+it.each(['uncertain', 'outage'])(
+  'still blocks the reported loan pitch during model %s',
+  async (mode) => {
+    const {db, env} = setup();
+    db.exec(
+      readFileSync(
+        new URL('./migrations/0014_rejection_outbox.sql', import.meta.url),
+        'utf8',
+      ),
+    );
+    if (mode === 'outage')
+      env.AI.run.mockRejectedValueOnce(new Error('unavailable'));
+    else
+      env.AI.run.mockResolvedValueOnce({
+        answers: {intent: {choice: 'uncertain', confidence: 0.56}},
+      });
+    const {pending, session} = submitForScreening(loanPitch);
+    expect(await pending).toMatchObject({ok: false, formError: 'cease-v1'});
+    expect(env.AI.run).toHaveBeenCalledOnce();
+    expect(session.set).not.toHaveBeenCalled();
+    expect(db.prepare('SELECT id FROM intake_events').all()).toEqual([]);
+    expect(
+      JSON.parse(
+        String(
+          db.prepare('SELECT payload FROM rejection_outbox').get()?.payload,
+        ),
+      ),
+    ).toMatchObject({detectedBy: 'rules'});
+  },
+);

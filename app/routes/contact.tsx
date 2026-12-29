@@ -168,18 +168,7 @@ export async function action({
       fieldErrors: {turnstile: 'Verification failed. Please try again.'},
     };
   }
-  let detectedBy;
-  try {
-    detectedBy = await screenMessage(message, env);
-  } catch {
-    console.error('inquiry_screening_failed', {submissionId});
-    return {
-      ok: false,
-      fieldErrors: {},
-      formError:
-        'We couldn’t check your submission. Your inquiry hasn’t been sent. Please try again in a moment.',
-    };
-  }
+  const detectedBy = await screenMessage(message, env, submissionId);
   if (detectedBy) {
     const log = logRejection(
       env,
