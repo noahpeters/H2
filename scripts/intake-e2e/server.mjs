@@ -36,6 +36,11 @@ const env = {
   FTOPS_INTAKE_TOKEN: 'local-test-only',
   CABINET_ROOMS_URL: 'https://rooms.test',
   CABINET_ROOMS_TOKEN: 'local-test-only',
+  AI: {
+    run: async () => ({
+      answers: {intent: {choice: 'customer', confidence: 0.98}},
+    }),
+  },
   TURNSTILE_SITE_KEY: 'local-test-only',
   TURNSTILE_SECRET_KEY: 'local-test-only',
   WRITES: {limit: async () => ({success: true})},
