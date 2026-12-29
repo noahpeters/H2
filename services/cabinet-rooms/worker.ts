@@ -1,3 +1,4 @@
+import {screenInquiry, type ScreeningAI} from './screening';
 import {drainRejections, enqueueRejection} from './rejections';
 import {recordAcquisition} from './acquisition';
 import {drainAcquisition} from './acquisitionDelivery';
@@ -33,6 +34,7 @@ interface Statement {
   run(): Promise<{meta: {changes: number}}>;
 }
 interface Env extends IntakeServiceEnv {
+  AI?: ScreeningAI;
   CABINITRON?: {fetch(request: Request): Promise<Response>};
   FTOPS_ACQUISITION?: {fetch(request: Request): Promise<Response>};
   DB: {prepare(sql: string): Statement};
@@ -141,6 +143,7 @@ export default {
       request.headers.get('Authorization') !== `Bearer ${env.SERVICE_TOKEN}`
     )
       return jsonResponse({error: 'Unauthorized'}, 401);
+    if (path === '/screen-inquiry') return screenInquiry(request, env.AI);
     const migrationPath = new URL(request.url).pathname;
     if (
       env.CABINITRON &&

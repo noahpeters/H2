@@ -40,3 +40,59 @@ export function isSolicitation(message: string): boolean {
       ))
   );
 }
+
+type ScreeningEnv = {CABINET_ROOMS_URL?: string; CABINET_ROOMS_TOKEN?: string};
+
+async function requestIntent(message: string, env: ScreeningEnv) {
+  if (!env.CABINET_ROOMS_URL || !env.CABINET_ROOMS_TOKEN)
+    throw Error('screening_not_configured');
+  const response = await fetch(
+    new URL('/screen-inquiry', env.CABINET_ROOMS_URL),
+    {
+      method: 'POST',
+      redirect: 'error',
+      signal: AbortSignal.timeout(8000),
+      headers: {
+        'Content-Type': 'application/json',
+        Authorization: 'Bearer ' + env.CABINET_ROOMS_TOKEN,
+      },
+      body: JSON.stringify({message}),
+    },
+  );
+  if (!response.ok) throw Error('screening_unavailable');
+  const {intent} = (await response.json()) as {intent?: unknown};
+  if (
+    intent === 'solicitation' ||
+    intent === 'customer' ||
+    intent === 'trade' ||
+    intent === 'uncertain'
+  )
+    return intent;
+  throw Error('invalid_screening_result');
+}
+
+export async function screenMessage(
+  message: string,
+  env: ScreeningEnv,
+  submissionId: string,
+) {
+  if (isSolicitation(message)) return 'rules';
+  // A classifier failure must never prevent a customer from reaching intake.
+  // Keep local checks active even when there is no model verdict.
+  try {
+    if ((await requestIntent(message, env)) === 'solicitation')
+      return 'workers-ai';
+  } catch {
+    console.error('inquiry_screening_failed', {submissionId});
+  }
+  // A lender targeting the recipient with a rate and application link is
+  // distinct from a customer discussing their own pre-approval.
+  const pitch = message.normalize('NFKC').replace(/[\s\p{Pd}]+/gu, ' ');
+  if (
+    /\b(?:i|we) have you pre ?(?:qualified|approved) for\b.{0,80}% ?apr\b.{0,80}\b(?:visit|apply|claim|click)\b.{0,60}https?:\/\//i.test(
+      pitch,
+    )
+  )
+    return 'rules';
+  return null;
+}

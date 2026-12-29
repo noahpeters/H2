@@ -3,6 +3,7 @@
   "main": "production.js",
   "compatibility_date": "2026-09-04",
   "triggers": {"crons": ["* * * * *"]},
+  "ai": {"binding":"AI"},
   "observability": {"enabled": true},
   "d1_databases": [{"binding":"DB", "database_name":"h2-cabinet-rooms", "database_id":"REPLACE_WITH_D1_DATABASE_ID", "migrations_dir":"migrations"}],
   "services": [{"binding":"CABINITRON","service":"cabinitron","entrypoint":"H2Migration"}, {"binding":"FTOPS_INQUIRIES","service":"ftops","entrypoint":"H2InquiryIntake"}, {"binding":"FTOPS_ACQUISITION","service":"ftops","entrypoint":"H2AcquisitionIngest"}],

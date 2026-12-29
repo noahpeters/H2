@@ -169,7 +169,10 @@ describe('submission receipt', () => {
   ])('accepts a customer project: %s', async (message) => {
     vi.stubGlobal(
       'fetch',
-      vi.fn().mockResolvedValue(new Response('{"success":true}')),
+      vi
+        .fn()
+        .mockResolvedValueOnce(Response.json({success: true}))
+        .mockResolvedValueOnce(Response.json({intent: 'customer'})),
     );
     send.mockResolvedValue(undefined);
     expect(await contactAction(args({message}))).toMatchObject({ok: true});
@@ -179,7 +182,10 @@ describe('submission receipt', () => {
   it('makes a successful standard contact submission available to global Lead tracking', async () => {
     vi.stubGlobal(
       'fetch',
-      vi.fn().mockResolvedValue(new Response('{"success":true}')),
+      vi
+        .fn()
+        .mockResolvedValueOnce(Response.json({success: true}))
+        .mockResolvedValueOnce(Response.json({intent: 'customer'})),
     );
     send.mockResolvedValue({data: {id: 'contact-email-id'}, error: null});
     const input = args({configuratorSource: 'table'});
@@ -218,7 +224,10 @@ describe('submission receipt', () => {
   it('redirects to home only after durable acceptance and stores a non-PII receipt', async () => {
     vi.stubGlobal(
       'fetch',
-      vi.fn().mockResolvedValue(new Response('{"success":true}')),
+      vi
+        .fn()
+        .mockResolvedValueOnce(Response.json({success: true}))
+        .mockResolvedValueOnce(Response.json({intent: 'customer'})),
     );
     send.mockResolvedValue({data: {id: 'email-id'}, error: null});
     const input = args();
@@ -238,7 +247,10 @@ describe('submission receipt', () => {
   it('does not mark a durable intake failure as success', async () => {
     vi.stubGlobal(
       'fetch',
-      vi.fn().mockResolvedValue(new Response('{"success":true}')),
+      vi
+        .fn()
+        .mockResolvedValueOnce(Response.json({success: true}))
+        .mockResolvedValueOnce(Response.json({intent: 'customer'})),
     );
     send.mockRejectedValue(new Error('durable intake unavailable'));
     const input = args();

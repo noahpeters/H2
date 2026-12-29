@@ -1,4 +1,4 @@
-import {isSolicitation} from '~/lib/intake/solicitation.server';
+import {screenMessage} from '~/lib/intake/solicitation.server';
 import {logRejection} from '~/lib/intake/rejection.server';
 import {parseMetaAttribution} from '~/lib/intake/metaAttribution';
 import {Link, useActionData, useLoaderData} from 'react-router';
@@ -168,7 +168,8 @@ export async function action({
       fieldErrors: {turnstile: 'Verification failed. Please try again.'},
     };
   }
-  if (isSolicitation(message)) {
+  const detectedBy = await screenMessage(message, env, submissionId);
+  if (detectedBy) {
     const log = logRejection(
       env,
       request,
@@ -177,6 +178,7 @@ export async function action({
         at: Date.now(),
         path: url.pathname,
         notice: 'cease-v1',
+        detectedBy,
         name,
         email,
         phone,

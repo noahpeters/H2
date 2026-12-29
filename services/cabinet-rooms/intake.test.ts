@@ -78,6 +78,11 @@ function setup() {
   const env = {
     WRITES: {limit: async () => ({success: true})},
     SERVICE_TOKEN: 'test',
+    AI: {
+      run: vi.fn(async () => ({
+        answers: {intent: {choice: 'customer', confidence: 0.98}},
+      })),
+    },
     RESEND_API_KEY: 'test',
     CONTACT_TO_EMAIL: 'owner@example.invalid',
     CONTACT_FROM_EMAIL: 'sender@example.invalid',
@@ -149,7 +154,10 @@ function setup() {
         expect(init?.redirect).toBe('manual');
         return worker.fetch(new Request(url, init), env as any);
       }
-      if (url === 'https://rooms.test/intake')
+      if (
+        url === 'https://rooms.test/intake' ||
+        url === 'https://rooms.test/screen-inquiry'
+      )
         return worker.fetch(new Request(url, init), env as any);
       if (url === 'https://rooms.test/quote')
         return Response.json({range: {low: 5000, high: 6000}});
@@ -802,3 +810,189 @@ it('holds rejected forms outside intake until FTOPS acknowledges them', async ()
   expect(db.prepare('SELECT id FROM rejection_outbox').all()).toEqual([]);
   expect(status()).toEqual([]);
 });
+
+const loanPitch =
+  'Based on your borrowing history, we have you pre-qualified for a 7–9% APR offer. Apply today at https://example.invalid/offer';
+
+function submitForScreening(message: string) {
+  const form = new FormData();
+  for (const [key, value] of Object.entries({
+    submissionId: sample.submissionId,
+    name: sample.name,
+    email: sample.email,
+    projectType: 'Trade partnership',
+    location: 'Riverside',
+    message,
+    'cf-turnstile-response': 'test',
+  }))
+    form.set(key, value);
+  const session = {set: vi.fn()};
+  const pending = contact({
+    request: new Request('https://from-trees.com/contact', {
+      method: 'POST',
+      body: form,
+    }),
+    context: {
+      env: {
+        CABINET_ROOMS_URL: 'https://rooms.test',
+        CABINET_ROOMS_TOKEN: 'test',
+        INQUIRY_NOTIFICATION_OWNER: 'ftops',
+        TURNSTILE_SECRET_KEY: 'test',
+      },
+      session,
+    },
+  } as any);
+  return {pending, session};
+}
+
+it('waits for Workers AI and isolates an unsolicited APR pitch before acceptance', async () => {
+  const {db, env, events, ownerEmails, intakes} = setup();
+  db.exec(
+    readFileSync(
+      new URL('./migrations/0014_rejection_outbox.sql', import.meta.url),
+      'utf8',
+    ),
+  );
+  let release!: () => void;
+  const gate = new Promise<void>((resolve) => {
+    release = resolve;
+  });
+  env.AI.run.mockImplementationOnce(async () => {
+    await gate;
+    return {answers: {intent: {choice: 'solicitation', confidence: 0.99}}};
+  });
+  const {pending, session} = submitForScreening(loanPitch);
+  await vi.waitFor(() =>
+    expect(env.AI.run).toHaveBeenCalledWith('typesafe/jev', {
+      state: {message: loanPitch},
+      questions: {
+        intent: expect.objectContaining({
+          type: 'choice',
+          criteria: expect.objectContaining({
+            trade: expect.any(String),
+            solicitation: expect.stringContaining('APR'),
+          }),
+        }),
+      },
+    }),
+  );
+  expect(db.prepare('SELECT id FROM intake_events').all()).toEqual([]);
+  expect(session.set).not.toHaveBeenCalled();
+  release();
+  expect(await pending).toMatchObject({ok: false, formError: 'cease-v1'});
+  expect(session.set).not.toHaveBeenCalled();
+  expect(db.prepare('SELECT id FROM intake_events').all()).toEqual([]);
+  expect(
+    JSON.parse(
+      String(db.prepare('SELECT payload FROM rejection_outbox').get()?.payload),
+    ),
+  ).toMatchObject({message: loanPitch, detectedBy: 'workers-ai'});
+  expect(events).toEqual([]);
+  expect(ownerEmails).toEqual([]);
+  expect(intakes.size).toBe(0);
+});
+
+it.each([
+  [
+    'trade',
+    0.96,
+    'I am an interior designer looking to start a relationship with your shop.',
+  ],
+  [
+    'customer',
+    0.98,
+    'I am pre-qualified for a loan. Can you quote my kitchen cabinets?',
+  ],
+  ['uncertain', 0.97, 'Can we talk next week about a possibility?'],
+  ['solicitation', 0.61, 'Do you work with local designers?'],
+] as const)(
+  'accepts %s at confidence %s',
+  async (choice, confidence, message) => {
+    const {db, env} = setup();
+    env.AI.run.mockResolvedValueOnce({answers: {intent: {choice, confidence}}});
+    const {pending, session} = submitForScreening(message);
+    expect(await pending).toMatchObject({ok: true});
+    expect(env.AI.run).toHaveBeenCalledOnce();
+    expect(db.prepare('SELECT id FROM intake_events').all()).toHaveLength(1);
+    expect(session.set).toHaveBeenCalledOnce();
+  },
+);
+
+it.each(['outage', 'invalid', 'timeout', 'malformed'])(
+  'preserves a real inquiry on classifier %s',
+  async (mode) => {
+    const {db, env, fetcher} = setup();
+    const log = vi.spyOn(console, 'error').mockImplementation(() => {});
+    if (mode === 'outage')
+      env.AI.run.mockRejectedValueOnce(new Error('unavailable'));
+    else if (mode === 'invalid')
+      env.AI.run.mockResolvedValueOnce({
+        answers: {intent: {choice: 'unknown', confidence: 1}},
+      });
+    else {
+      const normal = fetcher.getMockImplementation()!;
+      fetcher.mockImplementation(async (url, init) => {
+        if (String(url) !== 'https://rooms.test/screen-inquiry')
+          return normal(url, init);
+        if (mode === 'timeout')
+          throw new DOMException('Timed out', 'TimeoutError');
+        return Response.json({intent: 'unrecognized'});
+      });
+    }
+    const message =
+      'I am a designer looking for a millwork partner in Riverside.';
+    const {pending, session} = submitForScreening(message);
+    expect(await pending).toMatchObject({ok: true});
+    expect(log).toHaveBeenCalledWith('inquiry_screening_failed', {
+      submissionId: sample.submissionId,
+    });
+    expect(session.set).toHaveBeenCalledOnce();
+    const rows = db.prepare('SELECT payload FROM intake_events').all();
+    expect(rows).toHaveLength(1);
+    expect(JSON.parse(String(rows[0].payload))).toMatchObject({message});
+  },
+);
+
+it('requires the service token before invoking AI', async () => {
+  const {env} = setup();
+  const result = await worker.fetch(
+    new Request('https://rooms.test/screen-inquiry', {
+      method: 'POST',
+      body: JSON.stringify({message: loanPitch}),
+    }),
+    env as any,
+  );
+  expect(result.status).toBe(401);
+  expect(env.AI.run).not.toHaveBeenCalled();
+});
+
+it.each(['uncertain', 'outage'])(
+  'still blocks the loan pitch during model %s',
+  async (mode) => {
+    const {db, env} = setup();
+    db.exec(
+      readFileSync(
+        new URL('./migrations/0014_rejection_outbox.sql', import.meta.url),
+        'utf8',
+      ),
+    );
+    if (mode === 'outage')
+      env.AI.run.mockRejectedValueOnce(new Error('unavailable'));
+    else
+      env.AI.run.mockResolvedValueOnce({
+        answers: {intent: {choice: 'uncertain', confidence: 0.56}},
+      });
+    const {pending, session} = submitForScreening(loanPitch);
+    expect(await pending).toMatchObject({ok: false, formError: 'cease-v1'});
+    expect(env.AI.run).toHaveBeenCalledOnce();
+    expect(session.set).not.toHaveBeenCalled();
+    expect(db.prepare('SELECT id FROM intake_events').all()).toEqual([]);
+    expect(
+      JSON.parse(
+        String(
+          db.prepare('SELECT payload FROM rejection_outbox').get()?.payload,
+        ),
+      ),
+    ).toMatchObject({detectedBy: 'rules'});
+  },
+);
