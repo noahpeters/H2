@@ -120,6 +120,9 @@ function args(overrides: Record<string, string> = {}) {
 }
 describe('submission receipt', () => {
   it.each([
+    'A note about an MCA buyout: we pay off the merchant cash advances an owner is carrying and can lower the payments by up to 80%. If daily or weekly withdrawals are tight, take a look here: https://zogbyassociates.com/r/from-trees.com',
+    'Hey - I saw you borrowed from FUNDING METRICS (LENDINI). Because of that, I have you pre-qualified for AMAZING 10-15% APR offers - visit now to get it: https://zogbyassociates.com/w/from-trees.com',
+    'We pay off the merchant cash advances an owner is carrying and can lower the payments.',
     'We do MCA buyouts, where we buy out your merchant cash advances.',
     'We can lower your payments on a MERCHANT CASH ADVANCE.',
     'Quick note for From Trees. https://www.buyoutmca.com',
@@ -160,6 +163,8 @@ describe('submission receipt', () => {
   );
 
   it.each([
+    'I am a contractor seeking a cabinetry partner. We pay off our own business loans through project draws.',
+    'I am a designer sourcing built-ins. Can you work with a client using a merchant cash advance?',
     'I am an interior designer hoping to begin a relationship for future projects.',
     'We specialize in digital marketing and need a cabinet shop for our office.',
     'We are architects seeking a millwork partner for clients in Riverside.',

@@ -1,5 +1,11 @@
 # Website inquiry delivery
 
+## Inquiry screening
+
+The shared contact action checks local rules before calling Workers AI and before accepting an inquiry. Links to buyoutmca.com and zogbyassociates.com, including subdomains, trigger the existing rejection flow even if inference is unavailable. To add hosts, set INQUIRY_SPAM_DOMAINS in Oxygen to a comma-separated list of DNS names such as lender.example,offers.example. Use hostnames without schemes, paths or wildcards. Entries supplement the built-in list.
+
+If inference fails or returns an uncertain verdict, the form still accepts potential customers and trade partners unless a local rule matches. For a reported miss, correlate the submission ID with the Oxygen inquiry_screening_failed log and the cabinet-rooms Worker logs before attributing it to a model verdict.
+
 ## FTOPS delivery
 
 Oxygen saves the inquiry in the authenticated H2 queue before confirming the form. H2 signals the FTOPS private webhook after saving. FTOPS also polls the queue every minute, so a missed signal cannot strand a submission. The H2 queue exposes only a bounded read and an acknowledgement to the FTOPS service binding.

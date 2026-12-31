@@ -10,6 +10,7 @@ declare global {
     ACQUISITION_MODE?: string;
     ACQUISITION_VISITOR_TTL_SECONDS?: string;
     ACQUISITION_EXPERIENCE_VERSION?: string;
+    INQUIRY_SPAM_DOMAINS?: string;
     CABINET_ROOMS_URL?: string;
     CABINET_ROOMS_TOKEN?: string;
   }
