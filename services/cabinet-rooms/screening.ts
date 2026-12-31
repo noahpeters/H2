@@ -10,7 +10,7 @@ const criteria = {
   trade:
     'A designer, architect, contractor or business wants to collaborate, refer work or source fabrication, even without a current project.',
   solicitation:
-    'The sender is pitching products or services to From Trees, including unsolicited financing, claimed borrowing history, pre-qualification or APR offers, lead generation, SEO or vendor outreach. This includes offers disguised as partnerships.',
+    'The sender is pitching products or services to From Trees, including unsolicited financing, offers to pay off merchant cash advances or reduce daily or weekly withdrawals for a business owner, claimed borrowing history, pre-qualification or APR offers, lead generation, SEO or vendor outreach. This includes offers disguised as partnerships.',
   uncertain:
     'Intent is unclear, mixed, or unrelated without a clear commercial pitch.',
 };
